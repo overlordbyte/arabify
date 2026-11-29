@@ -6,7 +6,9 @@ UI/UX dizayn fayllari: maketlar, ikonkalar, ranglar va brend materiallari.
 
 Jonli manzil: **https://overlordbyte.github.io/arabify/**
 
-Telefonda ochilganda ilova kabi butun ekranni egallaydi (ramkasiz). Talaffuz ovozi brauzerning arabcha nutq sintezi (Web Speech) orqali chiqadi, shuning uchun qurilmada arabcha ovoz o'rnatilgan bo'lishi kerak.
+Telefonda ochilganda ilova kabi butun ekranni egallaydi (ramkasiz). Yorug' va qorong'i rejim telefon sozlamasiga ergashadi; Profil → Mavzu orqali qo'lda tanlash mumkin.
+
+28 harf nomining ovozi `prototip/audio/harf/00–27.mp3` fayllarida (ElevenLabs sun'iy ovozi, alifbo tartibida). Bu vaqtinchalik: chiqarishdan oldin arab tili egasi ovozi bilan almashtirish rejalashtirilgan. So'zlar hozircha brauzerning arabcha nutq sintezi orqali o'qiladi.
 
 `prototip/` papkasida ilovaning bosiladigan prototipi turibdi. U oddiy statik sayt, hech qanday build talab qilmaydi:
 
