@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fanak_happy.xml: prototipdagi SVG'dan ko'chirilgan -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp" android:height="120dp"
+    android:viewportWidth="120" android:viewportHeight="120">
+    <path android:fillColor="#D9963F" android:pathData="M22 58 L14 8 L50 38 Z"/>
+    <path android:fillColor="#D9963F" android:pathData="M98 58 L106 8 L70 38 Z"/>
+    <path android:fillColor="#F6D9B0" android:pathData="M25 48 L21 21 L43 39 Z"/>
+    <path android:fillColor="#F6D9B0" android:pathData="M95 48 L99 21 L77 39 Z"/>
+    <path android:fillColor="#E9AE5F" android:pathData="M20,70 a40,34 0 1,0 80,0 a40,34 0 1,0 -80,0 Z"/>
+    <path android:fillColor="#FBF1E1" android:pathData="M35,86 a25,16 0 1,0 50,0 a25,16 0 1,0 -50,0 Z"/>
+    <path android:strokeColor="#1C1B19" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M41 66 Q46 60 51 66"/>
+    <path android:strokeColor="#1C1B19" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M69 66 Q74 60 79 66"/>
+    <path android:fillColor="#1C1B19" android:pathData="M55,80 a5,3.6 0 1,0 10,0 a5,3.6 0 1,0 -10,0 Z"/>
+    <path android:fillColor="#1C1B19" android:pathData="M50 87 Q60 99 70 87 Z"/>
+</vector>
