@@ -1,0 +1,5 @@
+# Arabify: iOS
+
+Arabify'ning iOS mobil ilovasi.
+
+Bu qism hali boshlanmagan. Texnologiya tanlangach, ishga tushirish yo'riqnomasi shu yerga yoziladi.
