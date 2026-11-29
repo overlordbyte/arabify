@@ -1,0 +1,157 @@
+{
+ "poses": {
+  "rest": {
+   "jaw": 0.05,
+   "tongue": "rest",
+   "skin": {}
+  },
+  "release": {
+   "jaw": 0.32,
+   "tongue": "open",
+   "skin": {
+    "lips_part": 0.3
+   }
+  },
+  "bilabial": {
+   "jaw": 0.0,
+   "tongue": "rest",
+   "skin": {
+    "lips_press": 0.7
+   }
+  },
+  "labiodental": {
+   "jaw": 0.06,
+   "tongue": "rest",
+   "skin": {
+    "upper_lip_up": 0.35,
+    "lower_lip_out": 0.35,
+    "lips_press": 0.25
+   }
+  },
+  "interdental": {
+   "jaw": 0.32,
+   "tongue": "interdental",
+   "skin": {
+    "lips_part": 1.0,
+    "lower_lip_down": 0.25
+   }
+  },
+  "interdental_emph": {
+   "jaw": 0.32,
+   "tongue": "interdental_emph",
+   "skin": {
+    "lips_part": 1.0,
+    "lower_lip_down": 0.25,
+    "lips_round": 0.1
+   }
+  },
+  "alveolar": {
+   "jaw": 0.12,
+   "tongue": "alveolar",
+   "skin": {
+    "lips_part": 0.6
+   }
+  },
+  "alveolar_emph": {
+   "jaw": 0.12,
+   "tongue": "alveolar_emph",
+   "skin": {
+    "lips_part": 0.5,
+    "lips_round": 0.15
+   }
+  },
+  "sibilant": {
+   "jaw": 0.08,
+   "tongue": "sibilant",
+   "skin": {
+    "lips_spread": 0.6,
+    "upper_lip_up": 0.3
+   }
+  },
+  "sibilant_emph": {
+   "jaw": 0.08,
+   "tongue": "sibilant_emph",
+   "skin": {
+    "upper_lip_up": 0.25,
+    "lips_round": 0.15
+   }
+  },
+  "lateral": {
+   "jaw": 0.15,
+   "tongue": "lateral",
+   "skin": {
+    "lips_part": 0.6
+   }
+  },
+  "trill": {
+   "jaw": 0.14,
+   "tongue": "trill",
+   "skin": {
+    "lips_part": 0.6
+   }
+  },
+  "postalveolar": {
+   "jaw": 0.1,
+   "tongue": "postalveolar",
+   "skin": {
+    "lips_round": 0.45
+   }
+  },
+  "palatal": {
+   "jaw": 0.08,
+   "tongue": "palatal",
+   "skin": {
+    "lips_spread": 0.8,
+    "upper_lip_up": 0.2
+   }
+  },
+  "velar": {
+   "jaw": 0.18,
+   "tongue": "velar",
+   "skin": {
+    "lips_part": 0.6
+   }
+  },
+  "uvular": {
+   "jaw": 0.2,
+   "tongue": "uvular",
+   "skin": {
+    "lips_part": 0.6
+   }
+  },
+  "pharyngeal": {
+   "jaw": 0.3,
+   "tongue": "pharyngeal",
+   "skin": {
+    "lips_part": 0.5
+   }
+  },
+  "open": {
+   "jaw": 0.45,
+   "tongue": "open",
+   "skin": {
+    "lips_part": 0.4
+   }
+  },
+  "rounded": {
+   "jaw": 0.06,
+   "tongue": "rounded",
+   "skin": {
+    "lips_round": 0.55,
+    "lips_purse": 0.6
+   }
+  }
+ },
+ "skinUnits": [
+  "jaw_open",
+  "lips_press",
+  "lips_spread",
+  "upper_lip_up",
+  "lips_part",
+  "lips_round",
+  "lips_purse",
+  "lower_lip_out",
+  "lower_lip_down",
+  "smile"
+ ]
+}
