@@ -18,7 +18,7 @@ Telefonda ochilganda ilova kabi butun ekranni egallaydi (ramkasiz). Talaffuz ovo
 | `prototip/index.html` | Prototip ekranlari va mantiqi |
 | `prototip/support.js` | Prototipni ishga tushiruvchi runtime (React va Babel'ni CDN'dan yuklaydi) |
 | `prototip/assets/arabify-head-viewer.js` | three.js asosidagi 3D ko'ruvchi |
-| `prototip/3d/arabify_head.glb` | 3D bosh modeli (glTF). Sayt uni shu yerdan yuklaydi; Blender, three.js va boshqalarda ham ochiladi |
+| `prototip/3d/arabify_head.glb` | 3D bosh modeli (glTF, meshopt bilan siqilgan). Sayt uni shu yerdan yuklaydi |
 | `prototip/3d/poses.json` | Har bir talaffuz pozasi uchun morph qiymatlari |
 
 3D model faqat Blender'da, MakeHuman (CC0) bazaviy mesh'i asosida yasalgan.
