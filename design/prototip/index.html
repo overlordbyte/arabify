@@ -2,14 +2,20 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arabify prototipi</title>
 <script src="./support.js"></script>
 <script src="./assets/arabify-head-viewer.js"></script>
-<script src="./assets/arabify-head-model.js"></script>
+<script>window.ARABIFY_HEAD_URL = "./3d/arabify_head.glb";</script>
+<link rel="preload" href="./3d/arabify_head.glb" as="fetch" crossorigin>
+<meta name="theme-color" content="#FBF8F3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
-html, body { margin: 0; background: #E4DED3; }
-#dc-root > div > div:first-child { margin: 0 auto; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #E4DED3; overscroll-behavior: none; }
+.scroll > * { flex-shrink: 0; }
+button { touch-action: manipulation; }
 </style>
 </head>
 <body>
@@ -38,14 +44,13 @@ input:focus{outline:2px solid #0E6E62;outline-offset:1px}
 @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 </style>
 </helmet>
-<div style="width: 430px; height: 904px; box-sizing: border-box; padding: 20px; background: #E4DED3; display: flex; align-items: center; justify-content: center">
-<div style="width: 410px; height: 864px; box-sizing: border-box; padding: 10px; background: #141414; border-radius: 60px">
-<div style="width: 390px; height: 844px; position: relative; overflow: hidden; border-radius: 50px; background: #FBF8F3; font-family: Manrope, system-ui, sans-serif; color: #1C1B19">
-<div aria-hidden="true" style="position: absolute; top: 11px; left: 134px; width: 122px; height: 34px; border-radius: 17px; background: #000000; z-index: 60"></div>
+<div class="app-shell" style="width: 100%; height: 100dvh; background: #E4DED3; display: flex; justify-content: center">
+<div style="width: 100%; max-width: 480px; height: 100%">
+<div style="width: 100%; height: 100%; position: relative; overflow: hidden; background: #FBF8F3; font-family: Manrope, system-ui, sans-serif; color: #1C1B19">
 
 <!-- ============ WELCOME ============ -->
 <sc-if value="{{ is.welcome }}" hint-placeholder-val="{{ true }}">
-<div style="position: absolute; inset: 0; display: flex; flex-direction: column; padding: 72px 24px 40px; animation: {{ anim }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; padding: calc(36px + env(safe-area-inset-top)) 24px 40px; animation: {{ anim }}">
 <div dir="rtl" lang="ar" aria-hidden="true" style="position: absolute; inset: 0; font-family: 'Noto Naskh Arabic', serif; color: #EFE7DA; font-size: 120px; line-height: 1.7; pointer-events: none">
 <span style="position: absolute; top: 60px; right: 18px">ب</span>
 <span style="position: absolute; top: 230px; left: 6px">ج</span>
@@ -75,7 +80,7 @@ input:focus{outline:2px solid #0E6E62;outline-offset:1px}
 
 <!-- ============ ONBOARDING ============ -->
 <sc-if value="{{ is.onboard }}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; display: flex; flex-direction: column; padding: 56px 24px 40px; gap: 24px; animation: {{ anim }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; padding: calc(20px + env(safe-area-inset-top)) 24px 40px; gap: 24px; animation: {{ anim }}">
 <div style="display: flex; align-items: center; gap: 12px">
 <button onClick="{{ onb.back }}" aria-label="Orqaga" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #5C574F; padding: 0; margin-left: -10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
 <div style="flex: 1; height: 8px; background: #EFEAE1; border-radius: 4px; overflow: hidden"><div style="height: 8px; background: #0E6E62; border-radius: 4px; transition: width .35s ease; width: {{ onb.progress }}"></div></div>
@@ -100,7 +105,7 @@ input:focus{outline:2px solid #0E6E62;outline-offset:1px}
 
 <!-- ============ LOGIN ============ -->
 <sc-if value="{{ is.login }}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; display: flex; flex-direction: column; padding: 56px 24px 40px; gap: 24px; animation: {{ anim }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; padding: calc(20px + env(safe-area-inset-top)) 24px 40px; gap: 24px; animation: {{ anim }}">
 <button onClick="{{ lg.back }}" aria-label="Orqaga" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #5C574F; padding: 0; margin-left: -10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
 <sc-if value="{{ lg.isForm }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 20px; flex: 1">
@@ -150,8 +155,8 @@ input:focus{outline:2px solid #0E6E62;outline-offset:1px}
 
 <!-- ============ HOME ============ -->
 <sc-if value="{{ is.home }}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; top: 0; left: 0; right: 0; bottom: 84px; display: flex; flex-direction: column; animation: {{ anim }}">
-<header style="display: flex; align-items: center; gap: 12px; padding: 54px 16px 12px; border-bottom: 1px solid #E7E1D6">
+<div style="position: absolute; top: 0; left: 0; right: 0; bottom: calc(64px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; animation: {{ anim }}">
+<header style="display: flex; align-items: center; gap: 12px; padding: calc(12px + env(safe-area-inset-top)) 16px 12px; border-bottom: 1px solid #E7E1D6">
 <button onClick="{{ nav.coursesTab }}" style="flex: 1; display: flex; align-items: center; gap: 10px; min-height: 44px; border: 0; background: transparent; padding: 0; text-align: left; color: #1C1B19">
 <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0E6E62"></rect><path d="M10 19 Q11 33 32 33 Q53 33 54 19" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"></path><path d="M32 55 C25 50 21.5 46 24.5 42.5 C27 40 30.2 41 32 43.3 C33.8 41 37 40 39.5 42.5 C42.5 46 39 50 32 55Z" fill="#FF8A6B"></path></svg>
 <span style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #5C574F; font-weight: 700">Joriy kurs</span><span style="font-size: 16px; font-weight: 800">Alifbo asoslari</span></span>
@@ -201,8 +206,8 @@ input:focus{outline:2px solid #0E6E62;outline-offset:1px}
 
 <!-- ============ ALPHABET ============ -->
 <sc-if value="{{ is.alphabet }}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; top: 0; left: 0; right: 0; bottom: 84px; display: flex; flex-direction: column; animation: {{ anim }}">
-<header style="padding: 58px 16px 12px; display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #E7E1D6">
+<div style="position: absolute; top: 0; left: 0; right: 0; bottom: calc(64px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; animation: {{ anim }}">
+<header style="padding: calc(16px + env(safe-area-inset-top)) 16px 12px; display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #E7E1D6">
 <span style="font-size: 26px; font-weight: 800; letter-spacing: -0.3px">Alifbo</span>
 <span style="font-size: 14px; color: #5C574F">28 harf · <span style="font-family: 'JetBrains Mono', monospace">{{ alpha.learned }}</span> tasi o'rganildi · o'ngdan chapga o'qiladi</span>
 </header>
@@ -252,7 +257,7 @@ input:focus{outline:2px solid #0E6E62;outline-offset:1px}
 <!-- ============ LETTER LESSON ============ -->
 <sc-if value="{{ is.letter }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; animation: {{ anim }}">
-<div style="display: flex; align-items: center; gap: 12px; padding: 54px 16px 8px">
+<div style="display: flex; align-items: center; gap: 12px; padding: calc(12px + env(safe-area-inset-top)) 16px 8px">
 <button onClick="{{ back }}" aria-label="Darsni yopish" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #5C574F; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 <div style="flex: 1; height: 8px; background: #EFEAE1; border-radius: 4px; overflow: hidden"><div style="width: 25%; height: 8px; background: #0E6E62"></div></div>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5C574F">1/4</span>
@@ -315,7 +320,7 @@ input:focus{outline:2px solid #0E6E62;outline-offset:1px}
 <!-- ============ PRONUNCIATION MODEL ============ -->
 <sc-if value="{{ is.pronounce }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; animation: {{ anim }}">
-<div style="display: flex; align-items: center; gap: 8px; padding: 54px 12px 8px">
+<div style="display: flex; align-items: center; gap: 8px; padding: calc(12px + env(safe-area-inset-top)) 12px 8px">
 <button onClick="{{ back }}" aria-label="Orqaga" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #5C574F; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
 <span style="flex: 1; font-size: 18px; font-weight: 800">Til va jag' modeli</span>
 <button onClick="{{ pr.say }}" aria-label="Tovushni tinglash" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #E7E1D6; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #0E6E62; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16 9a4 4 0 0 1 0 6"></path></svg></button>
@@ -376,7 +381,7 @@ input:focus{outline:2px solid #0E6E62;outline-offset:1px}
 <!-- ============ QUIZ ============ -->
 <sc-if value="{{ is.quiz }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; animation: {{ anim }}">
-<div style="display: flex; align-items: center; gap: 12px; padding: 54px 16px 8px">
+<div style="display: flex; align-items: center; gap: 12px; padding: calc(12px + env(safe-area-inset-top)) 16px 8px">
 <button onClick="{{ back }}" aria-label="Chiqish" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #5C574F; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 <div style="flex: 1; height: 8px; background: #EFEAE1; border-radius: 4px; overflow: hidden"><div style="height: 8px; background: #0E6E62; transition: width .35s; width: {{ qz.pct }}"></div></div>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5C574F">{{ qz.label }}</span>
@@ -416,7 +421,7 @@ input:focus{outline:2px solid #0E6E62;outline-offset:1px}
 <!-- ============ MATCH ============ -->
 <sc-if value="{{ is.match }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; animation: {{ anim }}">
-<div style="display: flex; align-items: center; gap: 12px; padding: 54px 16px 8px">
+<div style="display: flex; align-items: center; gap: 12px; padding: calc(12px + env(safe-area-inset-top)) 16px 8px">
 <button onClick="{{ back }}" aria-label="Chiqish" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #5C574F; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 <div style="flex: 1; height: 8px; background: #EFEAE1; border-radius: 4px; overflow: hidden"><div style="height: 8px; background: #0E6E62; transition: width .35s; width: {{ mt.pct }}"></div></div>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5C574F">{{ mt.count }}</span>
@@ -471,8 +476,8 @@ input:focus{outline:2px solid #0E6E62;outline-offset:1px}
 
 <!-- ============ DICTIONARY ============ -->
 <sc-if value="{{ is.words }}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; top: 0; left: 0; right: 0; bottom: 84px; display: flex; flex-direction: column; animation: {{ anim }}">
-<header style="padding: 58px 16px 12px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid #E7E1D6">
+<div style="position: absolute; top: 0; left: 0; right: 0; bottom: calc(64px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; animation: {{ anim }}">
+<header style="padding: calc(16px + env(safe-area-inset-top)) 16px 12px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid #E7E1D6">
 <div style="display: flex; align-items: baseline; justify-content: space-between">
 <span style="font-size: 26px; font-weight: 800; letter-spacing: -0.3px">Lug'at</span>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5C574F">{{ wd.count }} so'z</span>
@@ -514,8 +519,8 @@ input:focus{outline:2px solid #0E6E62;outline-offset:1px}
 
 <!-- ============ COURSES ============ -->
 <sc-if value="{{ is.courses }}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; top: 0; left: 0; right: 0; bottom: 84px; display: flex; flex-direction: column; animation: {{ anim }}">
-<header style="padding: 58px 16px 12px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid #E7E1D6">
+<div style="position: absolute; top: 0; left: 0; right: 0; bottom: calc(64px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; animation: {{ anim }}">
+<header style="padding: calc(16px + env(safe-area-inset-top)) 16px 12px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid #E7E1D6">
 <span style="font-size: 26px; font-weight: 800; letter-spacing: -0.3px">Kurslar</span>
 <div style="display: flex; background: #EFEAE1; border-radius: 8px; padding: 4px">
 <sc-for list="{{ cs.tabs }}" as="t" hint-placeholder-count="3">
@@ -587,7 +592,7 @@ input:focus{outline:2px solid #0E6E62;outline-offset:1px}
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; animation: {{ anim }}">
 <div class="scroll" style="flex: 1; overflow-y: auto">
 <div style="height: 250px; background: {{ cd.bg }}; color: #FBF8F3; position: relative; display: flex; align-items: center; justify-content: center">
-<button onClick="{{ back }}" aria-label="Orqaga" style="position: absolute; left: 12px; top: 52px; width: 44px; height: 44px; border-radius: 22px; border: 0; background: rgba(255,255,255,.14); color: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<button onClick="{{ back }}" aria-label="Orqaga" style="position: absolute; left: 12px; top: calc(10px + env(safe-area-inset-top)); width: 44px; height: 44px; border-radius: 22px; border: 0; background: rgba(255,255,255,.14); color: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
 <span dir="rtl" lang="ar" style="font-family: 'Noto Naskh Arabic', serif; font-size: 64px; line-height: 1.7; margin-top: 30px">{{ cd.glyph }}</span>
 </div>
 <div style="padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 18px">
@@ -639,7 +644,7 @@ input:focus{outline:2px solid #0E6E62;outline-offset:1px}
 <sc-if value="{{ is.checkout }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; animation: {{ anim }}">
 <sc-if value="{{ co.isPay }}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; align-items: center; gap: 8px; padding: 54px 12px 8px; border-bottom: 1px solid #E7E1D6">
+<div style="display: flex; align-items: center; gap: 8px; padding: calc(12px + env(safe-area-inset-top)) 12px 8px; border-bottom: 1px solid #E7E1D6">
 <button onClick="{{ back }}" aria-label="Orqaga" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #5C574F; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
 <span style="font-size: 18px; font-weight: 800">To'lov</span>
 </div>
@@ -703,7 +708,7 @@ input:focus{outline:2px solid #0E6E62;outline-offset:1px}
 <!-- ============ VIDEO ============ -->
 <sc-if value="{{ is.video }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; animation: {{ anim }}">
-<div style="background: #111111; padding-top: 48px">
+<div style="background: #111111; padding-top: env(safe-area-inset-top)">
 <div style="height: 220px; position: relative; display: flex; align-items: center; justify-content: center; background: #1C1B19">
 <span dir="rtl" lang="ar" aria-hidden="true" style="font-family: 'Noto Naskh Arabic', serif; font-size: 96px; line-height: 1.6; color: #3A3833">ح ع</span>
 <button onClick="{{ back }}" aria-label="Orqaga" style="position: absolute; left: 8px; top: 8px; width: 44px; height: 44px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
@@ -746,7 +751,7 @@ input:focus{outline:2px solid #0E6E62;outline-offset:1px}
 <!-- ============ PROFILE ============ -->
 <sc-if value="{{ is.profile }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; animation: {{ anim }}">
-<div style="display: flex; align-items: center; gap: 8px; padding: 54px 12px 8px">
+<div style="display: flex; align-items: center; gap: 8px; padding: calc(12px + env(safe-area-inset-top)) 12px 8px">
 <button onClick="{{ back }}" aria-label="Orqaga" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #5C574F; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
 <span style="font-size: 18px; font-weight: 800">Profil</span>
 </div>
@@ -777,7 +782,7 @@ input:focus{outline:2px solid #0E6E62;outline-offset:1px}
 
 <!-- ============ TAB BAR ============ -->
 <sc-if value="{{ showTabs }}" hint-placeholder-val="{{ false }}">
-<nav style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; box-sizing: border-box; display: flex; border-top: 1px solid #E7E1D6; background: #FFFFFF; padding: 6px 4px 24px; z-index: 30">
+<nav style="position: absolute; left: 0; right: 0; bottom: 0; height: calc(64px + env(safe-area-inset-bottom)); box-sizing: border-box; display: flex; border-top: 1px solid #E7E1D6; background: #FFFFFF; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); z-index: 30">
 <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
 <button onClick="{{ t.go }}" aria-current="{{ t.current }}" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0; border: 0; background: transparent; font-size: 11px; position: relative; {{ t.look }}">
 <sc-if value="{{ t.active }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -7px; width: 28px; height: 3px; background: #0E6E62; border-radius: 2px"></span></sc-if>
@@ -791,7 +796,10 @@ input:focus{outline:2px solid #0E6E62;outline-offset:1px}
 </nav>
 </sc-if>
 
-<div aria-hidden="true" style="position: absolute; bottom: 8px; left: 128px; width: 134px; height: 5px; border-radius: 3px; background: #1C1B19; opacity: .85; z-index: 60; pointer-events: none"></div>
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; left: 16px; right: 16px; bottom: 96px; z-index: 80; background: #1C1B19; color: #FBF8F3; border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.45; box-shadow: 0 8px 24px rgba(28,27,25,.25); animation: fadeIn .2s ease-out">{{ toastMsg }}</div>
+</sc-if>
+
 </div>
 </div>
 </div>
@@ -909,11 +917,11 @@ class Component extends DCLogic {
       csTab: "catalog", csQ: "", csCat: "all", course: "talaffuz", owned: { alif: true },
       payMethod: "payme", payStage: "pay", mats: {},
       vPlaying: false, vT: 134,
-      sound: true, reminders: true
+      sound: true, reminders: true, toastMsg: ""
     };
   }
   componentWillUnmount() { this.clearTimers(); if (this.vTimer) clearInterval(this.vTimer); this.dropHead(); }
-  componentDidMount() { this.syncHead(); }
+  componentDidMount() { this.setupSpeech(); this.syncHead(); }
   componentDidUpdate() {
     this.syncHead();
     const sel = this.state.screen === "home" ? this.state.homeSel : -1;
@@ -948,9 +956,45 @@ class Component extends DCLogic {
   }
   clearTimers() { this.timers.forEach(t => clearTimeout(t)); this.timers = []; }
   later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
+  arVoice() {
+    const ss = window.speechSynthesis; if (!ss) return null;
+    const vs = ss.getVoices() || [];
+    const ar = vs.filter(v => /^ar([-_]|$)/i.test(v.lang));
+    return ar.find(v => /SA/i.test(v.lang)) || ar[0] || null;
+  }
+  setupSpeech() {
+    const ss = window.speechSynthesis; if (!ss || this.speechSet) return;
+    this.speechSet = true;
+    ss.getVoices();
+    if (ss.addEventListener) ss.addEventListener("voiceschanged", () => ss.getVoices());
+    // iOS/Android only allow speech that starts inside a tap; unlock it on the first touch.
+    const unlock = () => {
+      if (this.speechUnlocked) return; this.speechUnlocked = true;
+      try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; ss.speak(u); } catch (e) {}
+    };
+    document.addEventListener("pointerdown", unlock, { capture: true });
+    document.addEventListener("touchend", unlock, { capture: true });
+  }
+  toast(msg) {
+    clearTimeout(this.toastT);
+    this.setState({ toastMsg: msg });
+    this.toastT = setTimeout(() => this.setState({ toastMsg: "" }), 4200);
+  }
   speak(t) {
     if (!this.state.sound) return;
-    try { const u = new SpeechSynthesisUtterance(t); u.lang = "ar-SA"; u.rate = 0.75; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); } catch (e) {}
+    const ss = window.speechSynthesis;
+    if (!ss || typeof SpeechSynthesisUtterance === "undefined") { this.toast("Bu brauzer ovozli talaffuzni qo'llamaydi."); return; }
+    try {
+      const v = this.arVoice();
+      if (!v && (ss.getVoices() || []).length && !this.warnedVoice) {
+        this.warnedVoice = true;
+        this.toast("Qurilmada arabcha ovoz topilmadi. Sozlamalardan arab tili ovozini yuklab oling.");
+      }
+      const u = new SpeechSynthesisUtterance(t);
+      u.lang = v ? v.lang : "ar-SA"; if (v) u.voice = v;
+      u.rate = 0.75; u.volume = 1;
+      ss.cancel(); ss.resume && ss.resume(); ss.speak(u);
+    } catch (e) {}
   }
   stopVideo() { if (this.vTimer) { clearInterval(this.vTimer); this.vTimer = null; } }
   go(s, extra) { this.stopVideo(); this.setState(Object.assign({ screen: s, hist: this.state.hist.concat([this.state.screen]), dir: "fwd" }, extra || {})); }
@@ -1079,7 +1123,7 @@ class Component extends DCLogic {
     // pronunciation
     const P = PR[S.prI], ph = S.prPhase;
     const PHN = ["Tayyorlanish", "Talaffuz nuqtasi", "Qo'yib yuborish"];
-    const LAYN = [["skin", "Teri"], ["bone", "Suyak"], ["teeth", "Tishlar"], ["tongue", "Til"], ["eyes", "Ko'z"]];
+    const LAYN = [["skin", "Teri"], ["bone", "Suyak"], ["teeth", "Tishlar"]];
     const VIEWN = [["front", "Old"], ["mouth", "Og'iz"], ["side", "Yon"]];
     const small = (on) => on ? "border: 0; background: #0E6E62; color: #FFFFFF" : "border: 1px solid #E7E1D6; background: #FFFFFF; color: #1C1B19";
     const pr = {
@@ -1230,6 +1274,7 @@ class Component extends DCLogic {
 
     return {
       is, anim, nav, onb, lg, home, alpha, les, pr, qz, mt, wd, cs, cd, co, vd, prof, tabs, showTabs, acc,
+      toastMsg: S.toastMsg, hasToast: !!S.toastMsg,
       name: S.name, displayName, initial: displayName.charAt(0).toUpperCase(),
       back: () => this.back(),
       finishLesson: () => this.tab("home", { lessonDone: true, homeSel: 3 }),
