@@ -1,0 +1,1239 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arabify prototipi</title>
+<script src="./support.js"></script>
+<script src="./assets/arabify-head-viewer.js"></script>
+<script src="./assets/arabify-head-model.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&amp;family=Noto+Naskh+Arabic:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Kufi+Arabic:wght@800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(1px)}
+input:focus{outline:2px solid #0E6E62;outline-offset:1px}
+.scroll::-webkit-scrollbar{display:none}
+@keyframes slideIn{from{opacity:0;transform:translateX(56px)}to{opacity:1;transform:none}}
+@keyframes slideBack{from{opacity:0;transform:translateX(-56px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.92)}100%{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-18px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
+@keyframes pulse{0%,100%{outline-color:#BFE0D9}50%{outline-color:#E8F4F1}}
+@keyframes ring{0%{r:7;opacity:1}100%{r:16;opacity:0}}
+@keyframes wave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+</helmet>
+<div style="width: 430px; height: 904px; box-sizing: border-box; padding: 20px; background: #E4DED3; display: flex; align-items: center; justify-content: center">
+<div style="width: 410px; height: 864px; box-sizing: border-box; padding: 10px; background: #141414; border-radius: 60px">
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; border-radius: 50px; background: #FBF8F3; font-family: Manrope, system-ui, sans-serif; color: #1C1B19">
+<div aria-hidden="true" style="position: absolute; top: 11px; left: 134px; width: 122px; height: 34px; border-radius: 17px; background: #000000; z-index: 60"></div>
+
+<!-- ============ WELCOME ============ -->
+<sc-if value="{{ is.welcome }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; padding: 72px 24px 40px; animation: {{ anim }}">
+<div dir="rtl" lang="ar" aria-hidden="true" style="position: absolute; inset: 0; font-family: 'Noto Naskh Arabic', serif; color: #EFE7DA; font-size: 120px; line-height: 1.7; pointer-events: none">
+<span style="position: absolute; top: 60px; right: 18px">ب</span>
+<span style="position: absolute; top: 230px; left: 6px">ج</span>
+<span style="position: absolute; top: 470px; right: -6px">ق</span>
+<span style="position: absolute; top: 130px; left: 150px; font-size: 80px">ث</span>
+</div>
+<div style="position: relative; display: flex; align-items: center; gap: 10px">
+<svg width="40" height="40" viewBox="0 0 64 64" role="img" aria-label="Arabify logotipi"><rect width="64" height="64" rx="15" fill="#0E6E62"></rect><path d="M10 19 Q11 33 32 33 Q53 33 54 19" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"></path><path d="M32 55 C25 50 21.5 46 24.5 42.5 C27 40 30.2 41 32 43.3 C33.8 41 37 40 39.5 42.5 C42.5 46 39 50 32 55Z" fill="#FF8A6B"></path></svg>
+<span style="font-weight: 800; font-size: 22px; letter-spacing: -0.3px">Arabify</span>
+</div>
+<div style="position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 24px; text-align: center">
+<div style="animation: float 3s ease-in-out infinite">
+<svg width="168" height="168" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 58 L14 8 L50 38 Z" fill="#D9963F"></path><path d="M98 58 L106 8 L70 38 Z" fill="#D9963F"></path><path d="M25 48 L21 21 L43 39 Z" fill="#F6D9B0"></path><path d="M95 48 L99 21 L77 39 Z" fill="#F6D9B0"></path><ellipse cx="60" cy="70" rx="40" ry="34" fill="#E9AE5F"></ellipse><ellipse cx="60" cy="86" rx="25" ry="16" fill="#FBF1E1"></ellipse><circle cx="46" cy="66" r="5" fill="#1C1B19"></circle><circle cx="74" cy="66" r="5" fill="#1C1B19"></circle><circle cx="47.6" cy="64.4" r="1.6" fill="#FFFFFF"></circle><circle cx="75.6" cy="64.4" r="1.6" fill="#FFFFFF"></circle><ellipse cx="60" cy="80" rx="5" ry="3.6" fill="#1C1B19"></ellipse><path d="M54 88 Q60 93 66 88" stroke="#1C1B19" stroke-width="2.2" fill="none" stroke-linecap="round"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div dir="rtl" lang="ar" style="font-family: 'Noto Naskh Arabic', serif; font-size: 32px; line-height: 1.8; color: #0E6E62">أَهْلاً</div>
+<h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 800; letter-spacing: -0.4px">Arab harflarini taning va to'g'ri talaffuz qiling</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #5C574F">Fanak bilan qisqa darslar: 28 harf, til va jag' harakati, keyin kundalik so'zlar.</p>
+</div>
+</div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 12px">
+<button onClick="{{ nav.onboard }}" style="height: 56px; border-radius: 10px; border: 0; background: #0E6E62; color: #FFFFFF; border-bottom: 4px solid #08493F; font-weight: 800; font-size: 16px; letter-spacing: 0.3px">Boshlash</button>
+<button onClick="{{ nav.login }}" style="height: 56px; border-radius: 10px; background: #FFFFFF; color: #1C1B19; border: 1px solid #E7E1D6; border-bottom: 4px solid #E7E1D6; font-weight: 800; font-size: 16px">Menda akkaunt bor</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ ONBOARDING ============ -->
+<sc-if value="{{ is.onboard }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; padding: 56px 24px 40px; gap: 24px; animation: {{ anim }}">
+<div style="display: flex; align-items: center; gap: 12px">
+<button onClick="{{ onb.back }}" aria-label="Orqaga" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #5C574F; padding: 0; margin-left: -10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<div style="flex: 1; height: 8px; background: #EFEAE1; border-radius: 4px; overflow: hidden"><div style="height: 8px; background: #0E6E62; border-radius: 4px; transition: width .35s ease; width: {{ onb.progress }}"></div></div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5C574F">{{ onb.stepLabel }}</span>
+</div>
+<div style="display: flex; align-items: flex-end; gap: 12px">
+<svg width="72" height="72" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 58 L14 8 L50 38 Z" fill="#D9963F"></path><path d="M98 58 L106 8 L70 38 Z" fill="#D9963F"></path><path d="M25 48 L21 21 L43 39 Z" fill="#F6D9B0"></path><path d="M95 48 L99 21 L77 39 Z" fill="#F6D9B0"></path><ellipse cx="60" cy="70" rx="40" ry="34" fill="#E9AE5F"></ellipse><ellipse cx="60" cy="86" rx="25" ry="16" fill="#FBF1E1"></ellipse><circle cx="46" cy="66" r="5" fill="#1C1B19"></circle><circle cx="74" cy="66" r="5" fill="#1C1B19"></circle><circle cx="47.6" cy="64.4" r="1.6" fill="#FFFFFF"></circle><circle cx="75.6" cy="64.4" r="1.6" fill="#FFFFFF"></circle><ellipse cx="60" cy="80" rx="5" ry="3.6" fill="#1C1B19"></ellipse><path d="M54 88 Q60 93 66 88" stroke="#1C1B19" stroke-width="2.2" fill="none" stroke-linecap="round"></path></svg>
+<div style="flex: 1; background: #FFFFFF; border: 1px solid #E7E1D6; border-radius: 10px; padding: 14px 16px; font-size: 18px; font-weight: 800; line-height: 1.35">{{ onb.question }}</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; flex: 1">
+<sc-for list="{{ onb.options }}" as="item" hint-placeholder-count="4">
+<button onClick="{{ item.pick }}" style="display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 12px 16px; border-radius: 10px; text-align: left; font-size: 16px; color: #1C1B19; transition: background .15s, border-color .15s; {{ item.look }}">
+<span dir="rtl" lang="ar" style="width: 40px; height: 40px; border-radius: 8px; background: #F4EFE6; display: flex; align-items: center; justify-content: center; font-family: 'Noto Naskh Arabic', serif; font-size: 22px; line-height: 1">{{ item.glyph }}</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 800">{{ item.title }}</span><span style="font-size: 13px; color: #5C574F">{{ item.sub }}</span></span>
+<sc-if value="{{ item.selected }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E6E62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if>
+</button>
+</sc-for>
+</div>
+<button onClick="{{ onb.next }}" disabled="{{ onb.disabled }}" style="height: 56px; border-radius: 10px; border: 0; font-weight: 800; font-size: 16px; letter-spacing: 0.3px; {{ onb.ctaLook }}">{{ onb.cta }}</button>
+</div>
+</sc-if>
+
+<!-- ============ LOGIN ============ -->
+<sc-if value="{{ is.login }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; padding: 56px 24px 40px; gap: 24px; animation: {{ anim }}">
+<button onClick="{{ lg.back }}" aria-label="Orqaga" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #5C574F; padding: 0; margin-left: -10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<sc-if value="{{ lg.isForm }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 20px; flex: 1">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1.6px; color: #5C574F">REJANGIZ TAYYOR</span>
+<h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 800; letter-spacing: -0.4px">Natijalarni saqlash uchun akkaunt yarating</h1>
+</div>
+<div style="display: flex; background: #EFEAE1; border-radius: 8px; padding: 4px">
+<button onClick="{{ lg.usePhone }}" style="flex: 1; height: 40px; border: 0; border-radius: 6px; font-weight: 800; font-size: 14px; {{ lg.phoneTab }}">Telefon</button>
+<button onClick="{{ lg.useEmail }}" style="flex: 1; height: 40px; border: 0; border-radius: 6px; font-weight: 800; font-size: 14px; {{ lg.emailTab }}">Email</button>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">Ismingiz
+<input type="text" value="{{ name }}" onChange="{{ lg.onName }}" placeholder="Masalan, Aziza" style="height: 52px; border: 1px solid #D9D1C3; border-radius: 10px; padding: 0 16px; font-size: 16px; background: #FFFFFF; color: #1C1B19"></label>
+<sc-if value="{{ lg.phone }}" hint-placeholder-val="{{ true }}">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">Telefon raqam
+<span style="display: flex; height: 52px; border: 1px solid #D9D1C3; border-radius: 10px; background: #FFFFFF; overflow: hidden"><span style="display: flex; align-items: center; padding: 0 12px 0 16px; border-right: 1px solid #E7E1D6; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 500">+998</span><input type="tel" placeholder="90 123 45 67" style="flex: 1; min-width: 0; border: 0; padding: 0 12px; font-size: 16px; font-family: 'JetBrains Mono', monospace; background: transparent; color: #1C1B19"></span></label>
+</sc-if>
+<sc-if value="{{ lg.email }}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">Email
+<input type="email" placeholder="siz@pochta.uz" style="height: 52px; border: 1px solid #D9D1C3; border-radius: 10px; padding: 0 16px; font-size: 16px; background: #FFFFFF; color: #1C1B19"></label>
+</sc-if>
+<div style="flex: 1"></div>
+<div style="display: flex; align-items: center; gap: 12px; color: #6E685E; font-size: 13px"><span style="flex: 1; height: 1px; background: #E7E1D6"></span>yoki<span style="flex: 1; height: 1px; background: #E7E1D6"></span></div>
+<div style="display: flex; gap: 12px">
+<button onClick="{{ nav.homeTab }}" style="flex: 1; height: 52px; border-radius: 10px; border: 1px solid #E7E1D6; background: #FFFFFF; font-weight: 800; font-size: 15px; color: #1C1B19">Google bilan</button>
+<button onClick="{{ nav.homeTab }}" style="flex: 1; height: 52px; border-radius: 10px; border: 1px solid #E7E1D6; background: #FFFFFF; font-weight: 800; font-size: 15px; color: #1C1B19">Telegram bilan</button>
+</div>
+<button onClick="{{ lg.toOtp }}" style="height: 56px; border-radius: 10px; border: 0; background: #0E6E62; color: #FFFFFF; border-bottom: 4px solid #08493F; font-weight: 800; font-size: 16px; letter-spacing: 0.3px">Kod olish</button>
+</div>
+</sc-if>
+<sc-if value="{{ lg.isOtp }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 24px; flex: 1; animation: slideIn .3s ease-out">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1.6px; color: #5C574F">TASDIQLASH</span>
+<h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 800; letter-spacing: -0.4px">SMS'dagi 4 xonali kodni kiriting</h1>
+<p style="margin: 0; font-size: 15px; color: #5C574F; line-height: 1.5">Kod <span style="font-family: 'JetBrains Mono', monospace">+998 90 *** ** 67</span> raqamiga yuborildi</p>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">Kod
+<input type="text" inputmode="numeric" maxlength="4" placeholder="0000" style="height: 64px; border: 1px solid #D9D1C3; border-radius: 10px; padding: 0 16px; font-size: 28px; letter-spacing: 24px; text-align: center; font-family: 'JetBrains Mono', monospace; background: #FFFFFF; color: #1C1B19"></label>
+<span style="font-size: 14px; color: #5C574F">Kodni qayta yuborish: <span style="font-family: 'JetBrains Mono', monospace">0:42</span></span>
+<div style="flex: 1"></div>
+<button onClick="{{ nav.homeTab }}" style="height: 56px; border-radius: 10px; border: 0; background: #0E6E62; color: #FFFFFF; border-bottom: 4px solid #08493F; font-weight: 800; font-size: 16px; letter-spacing: 0.3px">Tasdiqlash va boshlash</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ============ HOME ============ -->
+<sc-if value="{{ is.home }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 0; left: 0; right: 0; bottom: 84px; display: flex; flex-direction: column; animation: {{ anim }}">
+<header style="display: flex; align-items: center; gap: 12px; padding: 54px 16px 12px; border-bottom: 1px solid #E7E1D6">
+<button onClick="{{ nav.coursesTab }}" style="flex: 1; display: flex; align-items: center; gap: 10px; min-height: 44px; border: 0; background: transparent; padding: 0; text-align: left; color: #1C1B19">
+<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0E6E62"></rect><path d="M10 19 Q11 33 32 33 Q53 33 54 19" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"></path><path d="M32 55 C25 50 21.5 46 24.5 42.5 C27 40 30.2 41 32 43.3 C33.8 41 37 40 39.5 42.5 C42.5 46 39 50 32 55Z" fill="#FF8A6B"></path></svg>
+<span style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #5C574F; font-weight: 700">Joriy kurs</span><span style="font-size: 16px; font-weight: 800">Alifbo asoslari</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5C574F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<button onClick="{{ nav.profile }}" aria-label="Profil" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #E9AE5F; font-weight: 800; font-size: 16px; color: #1C1B19">{{ initial }}</button>
+</header>
+<div class="scroll" style="flex: 1; overflow-y: auto; padding: 16px 16px 32px">
+<div style="background: #1C1B19; color: #FBF8F3; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.6px; color: #CFC7B8">1-BO'LIM · NUQTALI OILA</span>
+<span style="font-size: 18px; font-weight: 800">Harflar: <span dir="rtl" lang="ar" style="font-family: 'Noto Naskh Arabic', serif; font-size: 22px; line-height: 1.7">ا ب ت ث</span></span>
+</div>
+<button onClick="{{ nav.alphabetTab }}" aria-label="Alifbo jadvali" style="width: 44px; height: 44px; border: 1px solid #4A4740; border-radius: 8px; background: transparent; display: flex; align-items: center; justify-content: center; color: #FBF8F3; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></button>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="flex: 1; height: 6px; background: #3A3833; border-radius: 3px; overflow: hidden"><div style="height: 6px; background: #5FC4B2; transition: width .5s; width: {{ home.pct }}"></div></div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #CFC7B8">{{ home.count }}</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 32px 0 16px">
+<sc-for list="{{ home.nodes }}" as="item" hint-placeholder-count="7">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; transform: translateX({{ item.dx }}px); position: relative; z-index: {{ item.z }}">
+<button onClick="{{ item.pick }}" aria-label="{{ item.aria }}" style="width: 72px; height: 72px; border-radius: 36px; border: 0; display: flex; align-items: center; justify-content: center; font-family: 'Noto Naskh Arabic', serif; font-size: 26px; line-height: 1; padding: 0; {{ item.look }}">
+<sc-if value="{{ item.isDone }}" hint-placeholder-val="{{ false }}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if>
+<sc-if value="{{ item.isCurrent }}" hint-placeholder-val="{{ false }}"><span dir="rtl" lang="ar">{{ item.glyph }}</span></sc-if>
+<sc-if value="{{ item.isLocked }}" hint-placeholder-val="{{ true }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8A8378" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></sc-if>
+</button>
+<span style="font-size: 13px; font-weight: 800; color: {{ item.labelColor }}">{{ item.label }}</span>
+<sc-if value="{{ item.open }}" hint-placeholder-val="{{ false }}">
+<div data-pop="1" style="position: absolute; top: 108px; left: 50%; margin-left: {{ item.popShift }}; scroll-margin-bottom: 24px; width: 240px; box-shadow: 0 8px 24px rgba(28,27,25,.12); background: #FFFFFF; border: 1px solid #E7E1D6; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 12px; animation: pop .2s ease-out">
+<span style="font-size: 16px; font-weight: 800">{{ item.title }}</span>
+<span style="font-size: 13px; color: #5C574F; line-height: 1.45">{{ item.desc }}</span>
+<sc-if value="{{ item.canGo }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ item.go }}" style="height: 48px; border-radius: 10px; border: 0; background: #0E6E62; color: #FFFFFF; border-bottom: 4px solid #08493F; font-weight: 800; font-size: 15px">{{ item.cta }}</button>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 24px 0 8px; color: #5C574F"><span style="flex: 1; height: 1px; background: #E7E1D6"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.6px">2-BO'LIM: HARAKATLAR</span><span style="flex: 1; height: 1px; background: #E7E1D6"></span></div>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ ALPHABET ============ -->
+<sc-if value="{{ is.alphabet }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 0; left: 0; right: 0; bottom: 84px; display: flex; flex-direction: column; animation: {{ anim }}">
+<header style="padding: 58px 16px 12px; display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #E7E1D6">
+<span style="font-size: 26px; font-weight: 800; letter-spacing: -0.3px">Alifbo</span>
+<span style="font-size: 14px; color: #5C574F">28 harf · <span style="font-family: 'JetBrains Mono', monospace">{{ alpha.learned }}</span> tasi o'rganildi · o'ngdan chapga o'qiladi</span>
+</header>
+<div class="scroll" style="flex: 1; overflow-y: auto; padding: 16px">
+<div dir="rtl" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ alpha.letters }}" as="item" hint-placeholder-count="28">
+<button onClick="{{ item.pick }}" aria-label="{{ item.name }}" style="height: 92px; border-radius: 8px; border: 1px solid #E7E1D6; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 4px 8px; color: #1C1B19; {{ item.look }}">
+<span lang="ar" style="font-family: 'Noto Naskh Arabic', serif; font-size: 30px; line-height: 1.5">{{ item.glyph }}</span>
+<span dir="ltr" style="font-size: 11px; font-weight: 700; color: #5C574F">{{ item.name }}</span>
+<span style="width: 36px; height: 3px; background: #EFEAE1; border-radius: 2px; overflow: hidden; display: block"><span style="display: block; height: 3px; background: #0E6E62; width: {{ item.prog }}"></span></span>
+</button>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{ alpha.open }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(28,27,25,.45); animation: fadeIn .2s; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end">
+<button onClick="{{ alpha.close }}" aria-label="Yopish" style="flex: 1; border: 0; background: transparent"></button>
+<div style="background: #FBF8F3; border-radius: 16px 16px 0 0; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 16px; animation: sheetUp .28s ease-out">
+<span style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D9D1C3"></span>
+<div style="display: flex; align-items: center; gap: 16px">
+<span dir="rtl" lang="ar" style="width: 88px; height: 88px; border-radius: 10px; background: #FFFFFF; border: 1px solid #E7E1D6; display: flex; align-items: center; justify-content: center; font-family: 'Noto Naskh Arabic', serif; font-size: 52px; line-height: 1">{{ alpha.cur.glyph }}</span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 22px; font-weight: 800">{{ alpha.cur.name }}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5C574F">tovush: {{ alpha.cur.tr }}</span>
+</div>
+<button onClick="{{ alpha.say }}" aria-label="Tinglash" style="width: 52px; height: 52px; border-radius: 26px; border: 0; background: #0E6E62; color: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16 9a4 4 0 0 1 0 6"></path><path d="M19 6a8 8 0 0 1 0 12"></path></svg></button>
+</div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.6px; color: #5C574F">SO'ZDAGI SHAKLLARI</span>
+<div dir="rtl" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid #E7E1D6; border-radius: 8px; background: #FFFFFF">
+<sc-for list="{{ alpha.forms }}" as="f" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; align-items: center; padding: 8px 0; border-left: 1px solid #E7E1D6">
+<span lang="ar" style="font-family: 'Noto Naskh Arabic', serif; font-size: 30px; line-height: 1.7">{{ f.g }}</span>
+<span dir="ltr" style="font-size: 11px; color: #5C574F; font-weight: 700">{{ f.l }}</span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 12px">
+<button onClick="{{ alpha.to3d }}" style="flex: 1; height: 52px; border-radius: 10px; border: 1px solid #E7E1D6; border-bottom: 4px solid #E7E1D6; background: #FFFFFF; font-weight: 800; font-size: 15px; color: #1C1B19; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"></path></svg>Talaffuz modeli</button>
+<button onClick="{{ alpha.lesson }}" style="flex: 1; height: 52px; border-radius: 10px; border: 0; background: #0E6E62; color: #FFFFFF; border-bottom: 4px solid #08493F; font-weight: 800; font-size: 15px">Darsni ochish</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ============ LETTER LESSON ============ -->
+<sc-if value="{{ is.letter }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; animation: {{ anim }}">
+<div style="display: flex; align-items: center; gap: 12px; padding: 54px 16px 8px">
+<button onClick="{{ back }}" aria-label="Darsni yopish" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #5C574F; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<div style="flex: 1; height: 8px; background: #EFEAE1; border-radius: 4px; overflow: hidden"><div style="width: 25%; height: 8px; background: #0E6E62"></div></div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5C574F">1/4</span>
+</div>
+<div class="scroll" style="flex: 1; overflow-y: auto; padding: 8px 20px 16px; display: flex; flex-direction: column; gap: 20px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.6px; color: #5C574F">YANGI HARF</span>
+<div style="display: flex; align-items: center; gap: 16px">
+<span dir="rtl" lang="ar" style="width: 120px; height: 120px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E7E1D6; display: flex; align-items: center; justify-content: center; font-family: 'Noto Naskh Arabic', serif; font-size: 76px; line-height: 1">{{ les.glyph }}</span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 28px; font-weight: 800; letter-spacing: -0.3px">{{ les.name }}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5C574F">{{ les.ipa }} · {{ les.tr }}</span>
+<button onClick="{{ les.say }}" style="align-self: flex-start; height: 44px; padding: 0 16px; border-radius: 22px; border: 0; background: #0E6E62; color: #FFFFFF; font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16 9a4 4 0 0 1 0 6"></path></svg>Tinglash</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.6px; color: #5C574F">SHAKLINI TANLANG</span>
+<div dir="rtl" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ les.forms }}" as="f" hint-placeholder-count="4">
+<button onClick="{{ f.pick }}" style="height: 76px; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; color: #1C1B19; {{ f.look }}">
+<span lang="ar" style="font-family: 'Noto Naskh Arabic', serif; font-size: 28px; line-height: 1.6">{{ f.g }}</span>
+<span dir="ltr" style="font-size: 11px; font-weight: 700; color: #5C574F">{{ f.l }}</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{ les.hasEx }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 16px; padding: 12px 16px; border: 1px solid #E7E1D6; border-radius: 8px; background: #FFFFFF">
+<span dir="rtl" lang="ar" style="font-family: 'Noto Naskh Arabic', serif; font-size: 30px; line-height: 1.8">{{ les.ex.w }}</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5C574F">{{ les.ex.t }}</span><span style="font-size: 16px; font-weight: 800">{{ les.ex.m }}</span></span>
+<button onClick="{{ les.sayEx }}" aria-label="So'zni tinglash" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #E7E1D6; background: #FBF8F3; display: flex; align-items: center; justify-content: center; color: #0E6E62; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16 9a4 4 0 0 1 0 6"></path></svg></button>
+</div>
+</sc-if>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<svg width="56" height="56" viewBox="0 0 120 120" aria-hidden="true" style="flex: none"><path d="M22 58 L14 8 L50 38 Z" fill="#D9963F"></path><path d="M98 58 L106 8 L70 38 Z" fill="#D9963F"></path><path d="M25 48 L21 21 L43 39 Z" fill="#F6D9B0"></path><path d="M95 48 L99 21 L77 39 Z" fill="#F6D9B0"></path><ellipse cx="60" cy="70" rx="40" ry="34" fill="#E9AE5F"></ellipse><ellipse cx="60" cy="86" rx="25" ry="16" fill="#FBF1E1"></ellipse><circle cx="46" cy="66" r="5" fill="#1C1B19"></circle><circle cx="74" cy="66" r="5" fill="#1C1B19"></circle><ellipse cx="60" cy="80" rx="5" ry="3.6" fill="#1C1B19"></ellipse><path d="M54 88 Q60 93 66 88" stroke="#1C1B19" stroke-width="2.2" fill="none" stroke-linecap="round"></path></svg>
+<div style="flex: 1; background: #DDEFEB; border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.5; color: #0B4A42"><b>Fanak maslahati:</b> {{ les.tip }}</div>
+</div>
+<div style="display: flex; gap: 12px">
+<button onClick="{{ les.to3d }}" style="flex: 1; height: 52px; border-radius: 10px; border: 1px solid #E7E1D6; border-bottom: 4px solid #E7E1D6; background: #FFFFFF; font-weight: 800; font-size: 14px; color: #1C1B19; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"></path></svg>Til va jag'</button>
+<button onClick="{{ les.rec }}" style="flex: 1; height: 52px; border-radius: 10px; border: 1px solid #E7E1D6; border-bottom: 4px solid #E7E1D6; background: #FFFFFF; font-weight: 800; font-size: 14px; color: #1C1B19; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>Aytib ko'ring</button>
+</div>
+<sc-if value="{{ les.listening }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; justify-content: center; gap: 5px; height: 48px; animation: fadeIn .2s">
+<span style="width: 5px; height: 36px; background: #0E6E62; border-radius: 3px; animation: wave .8s ease-in-out infinite"></span><span style="width: 5px; height: 36px; background: #0E6E62; border-radius: 3px; animation: wave .8s ease-in-out .1s infinite"></span><span style="width: 5px; height: 36px; background: #0E6E62; border-radius: 3px; animation: wave .8s ease-in-out .2s infinite"></span><span style="width: 5px; height: 36px; background: #0E6E62; border-radius: 3px; animation: wave .8s ease-in-out .3s infinite"></span><span style="width: 5px; height: 36px; background: #0E6E62; border-radius: 3px; animation: wave .8s ease-in-out .4s infinite"></span>
+<span style="margin-left: 12px; font-size: 14px; font-weight: 700; color: #0E6E62">Tinglayapman...</span>
+</div>
+</sc-if>
+<sc-if value="{{ les.heard }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 10px; border: 1px solid #0E6E62; background: #FFFFFF; animation: pop .25s ease-out">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E6E62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+<span style="font-size: 14px; line-height: 1.4"><b>Yaxshi chiqdi.</b> Til uchi to'g'ri joyda. Havoni biroz uzoqroq chiqaring.</span>
+</div>
+</sc-if>
+</div>
+<div style="padding: 12px 20px 36px; border-top: 1px solid #E7E1D6">
+<button onClick="{{ nav.quiz }}" style="width: 100%; height: 56px; border-radius: 10px; border: 0; background: #0E6E62; color: #FFFFFF; border-bottom: 4px solid #08493F; font-weight: 800; font-size: 16px; letter-spacing: 0.3px">Davom etish</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ PRONUNCIATION MODEL ============ -->
+<sc-if value="{{ is.pronounce }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; animation: {{ anim }}">
+<div style="display: flex; align-items: center; gap: 8px; padding: 54px 12px 8px">
+<button onClick="{{ back }}" aria-label="Orqaga" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #5C574F; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<span style="flex: 1; font-size: 18px; font-weight: 800">Til va jag' modeli</span>
+<button onClick="{{ pr.say }}" aria-label="Tovushni tinglash" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #E7E1D6; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #0E6E62; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16 9a4 4 0 0 1 0 6"></path></svg></button>
+</div>
+<div class="scroll" style="flex: 1; overflow-y: auto; padding: 0 16px 24px; display: flex; flex-direction: column; gap: 14px">
+<div class="scroll" dir="rtl" style="display: flex; gap: 6px; overflow-x: auto; margin: 0 -16px; padding: 0 16px 2px">
+<sc-for list="{{ pr.chips }}" as="c" hint-placeholder-count="8">
+<button onClick="{{ c.pick }}" data-chip="{{ c.i }}" lang="ar" aria-label="{{ c.aria }}" style="flex: none; width: 48px; height: 52px; border-radius: 8px; font-family: 'Noto Naskh Arabic', serif; font-size: 24px; line-height: 1; padding: 0; {{ c.look }}">{{ c.g }}</button>
+</sc-for>
+</div>
+<div style="position: relative; height: 340px; background: #F3EEE6; border: 1px solid #E7E1D6; border-radius: 12px; overflow: hidden">
+<canvas ref="{{ pr.ref }}" role="img" aria-label="{{ pr.aria }}" style="display: block; width: 100%; height: 100%; touch-action: none"></canvas>
+<sc-if value="{{ pr.loading }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #5C574F">3D model yuklanmoqda…</div>
+</sc-if>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 72px; background: linear-gradient(rgba(243,238,230,0), #F3EEE6 70%); pointer-events: none"></div>
+<span style="position: absolute; left: 10px; top: 10px; padding: 4px 8px; border-radius: 6px; background: rgba(251,248,243,.85); font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.2px; color: #5C574F">3D · AYLANTIRING</span>
+<span style="position: absolute; right: 12px; top: 4px; font-family: 'Noto Naskh Arabic', serif; font-size: 28px; line-height: 1.6; color: #0E6E62" lang="ar">{{ pr.glyph }}</span>
+<div style="position: absolute; left: 8px; bottom: 8px; display: flex; gap: 4px">
+<sc-for list="{{ pr.views }}" as="v" hint-placeholder-count="3">
+<button onClick="{{ v.pick }}" style="height: 32px; padding: 0 10px; border-radius: 16px; font-size: 12px; font-weight: 800; {{ v.look }}">{{ v.label }}</button>
+</sc-for>
+</div>
+<span style="position: absolute; right: 12px; bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5C574F">{{ pr.phaseNum }}/3</span>
+</div>
+<div style="display: flex; gap: 8px; align-items: center">
+<button onClick="{{ pr.play }}" aria-label="{{ pr.playLabel }}" style="width: 56px; height: 56px; border-radius: 28px; border: 0; background: #1C1B19; color: #FBF8F3; display: flex; align-items: center; justify-content: center; padding: 0; flex: none">
+<sc-if value="{{ pr.playing }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></sc-if>
+<sc-if value="{{ pr.paused }}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg></sc-if>
+</button>
+<div style="flex: 1; display: flex; gap: 4px">
+<sc-for list="{{ pr.phases }}" as="p" hint-placeholder-count="3">
+<button onClick="{{ p.pick }}" style="flex: 1; height: 56px; border-radius: 8px; padding: 0 4px; font-size: 12px; font-weight: 800; line-height: 1.2; {{ p.look }}">{{ p.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="padding: 14px 16px; border-radius: 10px; background: #FFFFFF; border: 1px solid #E7E1D6; display: flex; flex-direction: column; gap: 6px; min-height: 64px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.4px; color: #5C574F">{{ pr.phaseTitle }}</span>
+<span style="font-size: 15px; line-height: 1.45; font-weight: 700">{{ pr.step }}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.4px; color: #5C574F">QATLAMLAR</span>
+<div style="display: flex; gap: 4px">
+<sc-for list="{{ pr.layers }}" as="ly" hint-placeholder-count="5">
+<button onClick="{{ ly.pick }}" aria-pressed="{{ ly.pressed }}" style="flex: 1; height: 44px; border-radius: 8px; padding: 0 2px; font-size: 12px; font-weight: 800; {{ ly.look }}">{{ ly.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; gap: 8px">
+<button onClick="{{ pr.toggleCut }}" style="flex: 1; height: 44px; border-radius: 8px; font-size: 13px; font-weight: 800; {{ pr.cutLook }}">Yon kesim</button>
+<button onClick="{{ pr.toggleSlow }}" style="flex: 1; height: 44px; border-radius: 8px; font-size: 13px; font-weight: 800; {{ pr.slowLook }}">Sekin rejim</button>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3F3B35">{{ pr.hint }}</p>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ QUIZ ============ -->
+<sc-if value="{{ is.quiz }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; animation: {{ anim }}">
+<div style="display: flex; align-items: center; gap: 12px; padding: 54px 16px 8px">
+<button onClick="{{ back }}" aria-label="Chiqish" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #5C574F; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<div style="flex: 1; height: 8px; background: #EFEAE1; border-radius: 4px; overflow: hidden"><div style="height: 8px; background: #0E6E62; transition: width .35s; width: {{ qz.pct }}"></div></div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5C574F">{{ qz.label }}</span>
+</div>
+<div style="flex: 1; padding: 16px 20px; display: flex; flex-direction: column; gap: 24px">
+<span style="font-size: 22px; font-weight: 800; letter-spacing: -0.2px">Eshiting va harfni tanlang</span>
+<div style="display: flex; align-items: center; gap: 16px">
+<svg width="84" height="84" viewBox="0 0 120 120" aria-hidden="true" style="flex: none"><path d="M22 58 L14 8 L50 38 Z" fill="#D9963F"></path><path d="M98 58 L106 8 L70 38 Z" fill="#D9963F"></path><path d="M25 48 L21 21 L43 39 Z" fill="#F6D9B0"></path><path d="M95 48 L99 21 L77 39 Z" fill="#F6D9B0"></path><ellipse cx="60" cy="70" rx="40" ry="34" fill="#E9AE5F"></ellipse><ellipse cx="60" cy="86" rx="25" ry="16" fill="#FBF1E1"></ellipse><circle cx="46" cy="66" r="5" fill="#1C1B19"></circle><circle cx="74" cy="66" r="5" fill="#1C1B19"></circle><ellipse cx="60" cy="80" rx="5" ry="3.6" fill="#1C1B19"></ellipse><path d="M52 88 Q60 96 68 88" stroke="#1C1B19" stroke-width="2.2" fill="none" stroke-linecap="round"></path></svg>
+<button onClick="{{ qz.say }}" style="flex: 1; height: 72px; border-radius: 12px; border: 0; background: #0E6E62; color: #FFFFFF; border-bottom: 5px solid #08493F; display: flex; align-items: center; justify-content: center; gap: 12px; font-weight: 800; font-size: 16px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16 9a4 4 0 0 1 0 6"></path><path d="M19 6a8 8 0 0 1 0 12"></path></svg>Tovushni eshitish</button>
+</div>
+<div dir="rtl" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ qz.opts }}" as="o" hint-placeholder-count="4">
+<button onClick="{{ o.pick }}" lang="ar" style="height: 112px; border-radius: 12px; font-family: 'Noto Naskh Arabic', serif; font-size: 52px; line-height: 1; padding: 0; color: #1C1B19; transition: background .15s, border-color .15s; {{ o.look }}">{{ o.g }}</button>
+</sc-for>
+</div>
+<span style="font-size: 13px; color: #5C574F; text-align: center">Nuqtalarga e'tibor bering: ular harflarni farqlaydi.</span>
+</div>
+<sc-if value="{{ qz.unchecked }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 12px 20px 36px; border-top: 1px solid #E7E1D6">
+<button onClick="{{ qz.check }}" disabled="{{ qz.noPick }}" style="width: 100%; height: 56px; border-radius: 10px; border: 0; font-weight: 800; font-size: 16px; letter-spacing: 0.3px; {{ qz.ctaLook }}">Tekshirish</button>
+</div>
+</sc-if>
+<sc-if value="{{ qz.checked }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 16px 20px 36px; display: flex; flex-direction: column; gap: 12px; animation: sheetUp .25s ease-out; {{ qz.panelLook }}">
+<div style="display: flex; align-items: center; gap: 10px">
+<sc-if value="{{ qz.right }}" hint-placeholder-val="{{ true }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E6E62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if>
+<sc-if value="{{ qz.wrong }}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B23A26" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if>
+<span style="font-size: 20px; font-weight: 800; color: {{ qz.fbColor }}">{{ qz.fbTitle }}</span>
+</div>
+<span style="font-size: 14px; line-height: 1.45; color: #3F3B35">{{ qz.fbText }}</span>
+<button onClick="{{ qz.next }}" style="width: 100%; height: 56px; border-radius: 10px; border: 0; color: #FFFFFF; font-weight: 800; font-size: 16px; {{ qz.nextLook }}">Davom etish</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ============ MATCH ============ -->
+<sc-if value="{{ is.match }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; animation: {{ anim }}">
+<div style="display: flex; align-items: center; gap: 12px; padding: 54px 16px 8px">
+<button onClick="{{ back }}" aria-label="Chiqish" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #5C574F; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<div style="flex: 1; height: 8px; background: #EFEAE1; border-radius: 4px; overflow: hidden"><div style="height: 8px; background: #0E6E62; transition: width .35s; width: {{ mt.pct }}"></div></div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5C574F">{{ mt.count }}</span>
+</div>
+<div style="flex: 1; padding: 16px 20px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 22px; font-weight: 800; letter-spacing: -0.2px">Juftini toping</span>
+<span style="font-size: 14px; color: #5C574F">Harfni bosing, keyin uning tovushini tanlang.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ mt.right }}" as="b" hint-placeholder-count="5">
+<button onClick="{{ b.pick }}" disabled="{{ b.done }}" style="height: 64px; border-radius: 10px; font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; padding: 0; transition: all .15s; {{ b.look }}">{{ b.t }}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ mt.left }}" as="a" hint-placeholder-count="5">
+<button onClick="{{ a.pick }}" disabled="{{ a.done }}" lang="ar" style="height: 64px; border-radius: 10px; font-family: 'Noto Naskh Arabic', serif; font-size: 32px; line-height: 1; padding: 0; transition: all .15s; {{ a.look }}">{{ a.g }}</button>
+</sc-for>
+</div>
+</div>
+</div>
+<sc-if value="{{ mt.finished }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 16px 20px 36px; background: #DDEFEB; display: flex; flex-direction: column; gap: 12px; animation: sheetUp .25s ease-out">
+<span style="font-size: 20px; font-weight: 800; color: #0B4A42">Hammasi juftlandi!</span>
+<button onClick="{{ nav.complete }}" style="width: 100%; height: 56px; border-radius: 10px; border: 0; background: #0E6E62; color: #FFFFFF; border-bottom: 4px solid #08493F; font-weight: 800; font-size: 16px">Darsni yakunlash</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ============ COMPLETE ============ -->
+<sc-if value="{{ is.complete }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; padding: 80px 24px 40px; gap: 24px; animation: {{ anim }}">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-align: center">
+<div style="animation: bounce 1.2s ease-in-out 2"><svg width="150" height="150" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 58 L14 8 L50 38 Z" fill="#D9963F"></path><path d="M98 58 L106 8 L70 38 Z" fill="#D9963F"></path><path d="M25 48 L21 21 L43 39 Z" fill="#F6D9B0"></path><path d="M95 48 L99 21 L77 39 Z" fill="#F6D9B0"></path><ellipse cx="60" cy="70" rx="40" ry="34" fill="#E9AE5F"></ellipse><ellipse cx="60" cy="86" rx="25" ry="16" fill="#FBF1E1"></ellipse><path d="M41 66 Q46 60 51 66" stroke="#1C1B19" stroke-width="3" fill="none" stroke-linecap="round"></path><path d="M69 66 Q74 60 79 66" stroke="#1C1B19" stroke-width="3" fill="none" stroke-linecap="round"></path><ellipse cx="60" cy="80" rx="5" ry="3.6" fill="#1C1B19"></ellipse><path d="M50 87 Q60 99 70 87 Z" fill="#1C1B19"></path></svg></div>
+<h1 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.4px">Dars tugadi!</h1>
+<p style="margin: 0; font-size: 16px; color: #5C574F; line-height: 1.5">Endi <span dir="rtl" lang="ar" style="font-family: 'Noto Naskh Arabic', serif; font-size: 22px; color: #1C1B19">ت</span> va <span dir="rtl" lang="ar" style="font-family: 'Noto Naskh Arabic', serif; font-size: 22px; color: #1C1B19">ث</span> harflarini tanib, farqlay olasiz.</p>
+<div style="width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #E7E1D6; border-radius: 10px; background: #FFFFFF">
+<div style="padding: 14px 8px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #E7E1D6"><span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700">{{ acc }}%</span><span style="font-size: 12px; color: #5C574F; font-weight: 700">Aniqlik</span></div>
+<div style="padding: 14px 8px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #E7E1D6"><span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700">4:12</span><span style="font-size: 12px; color: #5C574F; font-weight: 700">Vaqt</span></div>
+<div style="padding: 14px 8px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700">4/28</span><span style="font-size: 12px; color: #5C574F; font-weight: 700">Harflar</span></div>
+</div>
+<div style="width: 100%; box-sizing: border-box; padding: 12px 16px; border-radius: 10px; background: #F4EFE6; display: flex; justify-content: space-between; align-items: center; font-size: 14px"><span style="color: #5C574F; font-weight: 700">Keyingi dars</span><span style="font-weight: 800">Jīm, Ḥā, Xā</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<button onClick="{{ finishLesson }}" style="height: 56px; border-radius: 10px; border: 0; background: #0E6E62; color: #FFFFFF; border-bottom: 4px solid #08493F; font-weight: 800; font-size: 16px; letter-spacing: 0.3px">Dars yo'liga qaytish</button>
+<button onClick="{{ retryQuiz }}" style="height: 56px; border-radius: 10px; background: #FFFFFF; color: #1C1B19; border: 1px solid #E7E1D6; border-bottom: 4px solid #E7E1D6; font-weight: 800; font-size: 16px">Yana mashq qilish</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ DICTIONARY ============ -->
+<sc-if value="{{ is.words }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 0; left: 0; right: 0; bottom: 84px; display: flex; flex-direction: column; animation: {{ anim }}">
+<header style="padding: 58px 16px 12px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid #E7E1D6">
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<span style="font-size: 26px; font-weight: 800; letter-spacing: -0.3px">Lug'at</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5C574F">{{ wd.count }} so'z</span>
+</div>
+<label style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border: 1px solid #D9D1C3; border-radius: 10px; background: #FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5C574F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input type="search" value="{{ wd.q }}" onChange="{{ wd.onQ }}" placeholder="So'z qidiring: kitob, kitāb yoki كتاب" aria-label="Lug'atdan qidirish" style="flex: 1; min-width: 0; border: 0; outline: none; font-size: 15px; background: transparent; color: #1C1B19"></label>
+<div class="scroll" style="display: flex; gap: 8px; overflow-x: auto">
+<sc-for list="{{ wd.cats }}" as="c" hint-placeholder-count="6">
+<button onClick="{{ c.pick }}" style="flex: none; height: 36px; padding: 0 14px; border-radius: 18px; font-size: 13px; font-weight: 800; {{ c.look }}">{{ c.n }}</button>
+</sc-for>
+</div>
+</header>
+<div class="scroll" style="flex: 1; overflow-y: auto">
+<sc-for list="{{ wd.list }}" as="w" hint-placeholder-count="8">
+<div style="border-bottom: 1px solid #E7E1D6; {{ w.bg }}">
+<div style="display: flex; align-items: center; gap: 8px; padding: 0 8px 0 16px">
+<button onClick="{{ w.toggle }}" aria-expanded="{{ w.expanded }}" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 6px 0; border: 0; background: transparent; text-align: left; color: #1C1B19">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 16px; font-weight: 800">{{ w.m }}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5C574F">{{ w.t }}</span></span>
+<span dir="rtl" lang="ar" style="font-family: 'Noto Naskh Arabic', serif; font-size: 28px; line-height: 1.8">{{ w.w }}</span>
+</button>
+<button onClick="{{ w.say }}" aria-label="{{ w.sayLabel }}" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #0E6E62; padding: 0; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16 9a4 4 0 0 1 0 6"></path></svg></button>
+</div>
+<sc-if value="{{ w.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 16px 14px; display: flex; flex-direction: column; gap: 6px; animation: fadeIn .2s">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 8px; background: #FFFFFF; border: 1px solid #E7E1D6">
+<span style="font-size: 14px; color: #3F3B35">{{ w.em }}</span>
+<span dir="rtl" lang="ar" style="font-family: 'Noto Naskh Arabic', serif; font-size: 22px; line-height: 1.8">{{ w.e }}</span>
+</div>
+<span style="font-size: 12px; color: #5C574F">Bo'lim: {{ w.catName }}</span>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<sc-if value="{{ wd.empty }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 48px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; color: #5C574F; font-size: 15px; line-height: 1.5">Bu so'z lug'atda hali yo'q. Boshqa yozilishini sinab ko'ring yoki bo'limni o'zgartiring.<button onClick="{{ wd.reset }}" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #1C1B19; background: transparent; font-weight: 800; font-size: 14px; color: #1C1B19">Qidiruvni tozalash</button></div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ COURSES ============ -->
+<sc-if value="{{ is.courses }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 0; left: 0; right: 0; bottom: 84px; display: flex; flex-direction: column; animation: {{ anim }}">
+<header style="padding: 58px 16px 12px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid #E7E1D6">
+<span style="font-size: 26px; font-weight: 800; letter-spacing: -0.3px">Kurslar</span>
+<div style="display: flex; background: #EFEAE1; border-radius: 8px; padding: 4px">
+<sc-for list="{{ cs.tabs }}" as="t" hint-placeholder-count="3">
+<button onClick="{{ t.pick }}" style="flex: 1; height: 38px; border: 0; border-radius: 6px; font-weight: 800; font-size: 13px; {{ t.look }}">{{ t.n }}</button>
+</sc-for>
+</div>
+</header>
+<div class="scroll" style="flex: 1; overflow-y: auto">
+<sc-if value="{{ cs.isCatalog }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 16px 16px 0; display: flex; flex-direction: column; gap: 12px">
+<label style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border: 1px solid #D9D1C3; border-radius: 10px; background: #FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5C574F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input type="search" value="{{ cs.q }}" onChange="{{ cs.onQ }}" placeholder="Kurs qidirish" aria-label="Kurs qidirish" style="flex: 1; min-width: 0; border: 0; outline: none; font-size: 15px; background: transparent; color: #1C1B19"></label>
+<div class="scroll" style="display: flex; gap: 8px; overflow-x: auto">
+<sc-for list="{{ cs.cats }}" as="c" hint-placeholder-count="5">
+<button onClick="{{ c.pick }}" style="flex: none; height: 36px; padding: 0 14px; border-radius: 18px; font-size: 13px; font-weight: 800; {{ c.look }}">{{ c.n }}</button>
+</sc-for>
+</div>
+</div>
+<div style="padding: 8px 0">
+<sc-for list="{{ cs.list }}" as="c" hint-placeholder-count="5">
+<button onClick="{{ c.open }}" style="width: 100%; display: flex; gap: 14px; align-items: center; padding: 14px 16px; border: 0; border-bottom: 1px solid #E7E1D6; background: transparent; text-align: left; color: #1C1B19">
+<span dir="rtl" lang="ar" style="width: 64px; height: 64px; flex: none; border-radius: 8px; background: {{ c.bg }}; color: #FBF8F3; display: flex; align-items: center; justify-content: center; font-family: 'Noto Naskh Arabic', serif; font-size: 20px; line-height: 1.4; text-align: center; padding: 4px; box-sizing: border-box">{{ c.glyph }}</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="font-size: 16px; font-weight: 800">{{ c.title }}</span>
+<span style="font-size: 13px; color: #5C574F">{{ c.sub }}</span>
+<span style="font-size: 12px; color: #5C574F; font-family: 'JetBrains Mono', monospace">{{ c.meta }}</span>
+</span>
+<span style="font-size: 13px; font-weight: 800; white-space: nowrap; {{ c.priceLook }}">{{ c.priceText }}</span>
+</button>
+</sc-for>
+<sc-if value="{{ cs.empty }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 40px 24px; text-align: center; color: #5C574F; font-size: 15px">Bunday kurs topilmadi. Boshqa so'z bilan qidirib ko'ring.</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ cs.isMine }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 8px 0">
+<sc-for list="{{ cs.mine }}" as="c" hint-placeholder-count="1">
+<button onClick="{{ c.open }}" style="width: 100%; display: flex; gap: 14px; align-items: center; padding: 16px; border: 0; border-bottom: 1px solid #E7E1D6; background: transparent; text-align: left; color: #1C1B19">
+<span dir="rtl" lang="ar" style="width: 56px; height: 56px; flex: none; border-radius: 8px; background: {{ c.bg }}; color: #FBF8F3; display: flex; align-items: center; justify-content: center; font-family: 'Noto Naskh Arabic', serif; font-size: 18px; line-height: 1.4">{{ c.glyph }}</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 16px; font-weight: 800">{{ c.title }}</span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="flex: 1; height: 6px; background: #EFEAE1; border-radius: 3px; overflow: hidden"><span style="display: block; height: 6px; background: #0E6E62; width: {{ c.progW }}"></span></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5C574F">{{ c.progW }}</span></span>
+</span>
+</button>
+</sc-for>
+<div style="padding: 24px 16px; font-size: 14px; color: #5C574F; line-height: 1.5">Yangi kurslarni <button onClick="{{ cs.toCatalog }}" style="border: 0; background: transparent; padding: 0; color: #0E6E62; font-weight: 800; font-size: 14px; text-decoration: underline">katalogdan</button> tanlang.</div>
+</div>
+</sc-if>
+<sc-if value="{{ cs.isMaterials }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 8px 0">
+<sc-for list="{{ cs.materials }}" as="m" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-bottom: 1px solid #E7E1D6">
+<span style="width: 44px; height: 44px; flex: none; border-radius: 8px; border: 1px solid #E7E1D6; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: #5C574F">{{ m.kind }}</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 800">{{ m.n }}</span><span style="font-size: 12px; color: #5C574F; font-family: 'JetBrains Mono', monospace">{{ m.meta }}</span></span>
+<button onClick="{{ m.get }}" aria-label="{{ m.aria }}" style="width: 44px; height: 44px; border-radius: 22px; padding: 0; display: flex; align-items: center; justify-content: center; {{ m.look }}">
+<sc-if value="{{ m.got }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if>
+<sc-if value="{{ m.notGot }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg></sc-if>
+</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ COURSE DETAIL ============ -->
+<sc-if value="{{ is.course }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; animation: {{ anim }}">
+<div class="scroll" style="flex: 1; overflow-y: auto">
+<div style="height: 250px; background: {{ cd.bg }}; color: #FBF8F3; position: relative; display: flex; align-items: center; justify-content: center">
+<button onClick="{{ back }}" aria-label="Orqaga" style="position: absolute; left: 12px; top: 52px; width: 44px; height: 44px; border-radius: 22px; border: 0; background: rgba(255,255,255,.14); color: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<span dir="rtl" lang="ar" style="font-family: 'Noto Naskh Arabic', serif; font-size: 64px; line-height: 1.7; margin-top: 30px">{{ cd.glyph }}</span>
+</div>
+<div style="padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.6px; color: #5C574F">{{ cd.levelCaps }}</span>
+<h1 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 800; letter-spacing: -0.3px">{{ cd.title }}</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3F3B35">{{ cd.desc }}</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #E7E1D6; border-bottom: 1px solid #E7E1D6">
+<div style="padding: 12px 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700">{{ cd.lessons }}</span><span style="font-size: 12px; color: #5C574F; font-weight: 700">video dars</span></div>
+<div style="padding: 12px 0 12px 12px; border-left: 1px solid #E7E1D6; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700">{{ cd.games }}</span><span style="font-size: 12px; color: #5C574F; font-weight: 700">mashq va o'yin</span></div>
+<div style="padding: 12px 0 12px 12px; border-left: 1px solid #E7E1D6; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700">{{ cd.pdfs }}</span><span style="font-size: 12px; color: #5C574F; font-weight: 700">material</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.6px; color: #5C574F">NIMALARNI O'RGANASIZ</span>
+<sc-for list="{{ cd.learn }}" as="l" hint-placeholder-count="3">
+<div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E6E62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M5 12l5 5 9-10"></path></svg><span>{{ l.t }}</span></div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.6px; color: #5C574F; padding-bottom: 6px">DASTUR</span>
+<sc-for list="{{ cd.modules }}" as="m" hint-placeholder-count="4">
+<button onClick="{{ m.go }}" style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border: 0; border-bottom: 1px solid #E7E1D6; background: transparent; text-align: left; color: #1C1B19; min-height: 56px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5C574F; width: 22px">{{ m.n }}</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 800">{{ m.t }}</span><span style="font-size: 12px; color: #5C574F">{{ m.meta }}</span></span>
+<span style="font-size: 12px; font-weight: 800; {{ m.tagLook }}">{{ m.tag }}</span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 10px; background: #F4EFE6">
+<span style="width: 40px; height: 40px; border-radius: 20px; background: #D9D1C3; flex: none"></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 800">[O'qituvchi ismi]</span><span style="font-size: 12px; color: #5C574F">Arab tili o'qituvchisi</span></span>
+</div>
+</div>
+</div>
+<div style="padding: 12px 20px 36px; border-top: 1px solid #E7E1D6; background: #FBF8F3; display: flex; align-items: center; gap: 16px">
+<sc-if value="{{ cd.owned }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ nav.video }}" style="flex: 1; height: 56px; border-radius: 10px; border: 0; background: #0E6E62; color: #FFFFFF; border-bottom: 4px solid #08493F; font-weight: 800; font-size: 16px">Davom etish</button>
+</sc-if>
+<sc-if value="{{ cd.notOwned }}" hint-placeholder-val="{{ true }}">
+<span style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #5C574F; font-weight: 700">Bir martalik to'lov</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700">{{ cd.price }} so'm</span></span>
+<button onClick="{{ nav.checkout }}" style="flex: 1; height: 56px; border-radius: 10px; border: 0; background: #0E6E62; color: #FFFFFF; border-bottom: 4px solid #08493F; font-weight: 800; font-size: 16px">Sotib olish</button>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ CHECKOUT ============ -->
+<sc-if value="{{ is.checkout }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; animation: {{ anim }}">
+<sc-if value="{{ co.isPay }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 8px; padding: 54px 12px 8px; border-bottom: 1px solid #E7E1D6">
+<button onClick="{{ back }}" aria-label="Orqaga" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #5C574F; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<span style="font-size: 18px; font-weight: 800">To'lov</span>
+</div>
+<div class="scroll" style="flex: 1; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; gap: 14px; align-items: center">
+<span dir="rtl" lang="ar" style="width: 56px; height: 56px; flex: none; border-radius: 8px; background: {{ cd.bg }}; color: #FBF8F3; display: flex; align-items: center; justify-content: center; font-family: 'Noto Naskh Arabic', serif; font-size: 18px; line-height: 1.4">{{ cd.glyph }}</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 800">{{ cd.title }}</span><span style="font-size: 13px; color: #5C574F">Umrbod kirish · {{ cd.lessons }} video dars</span></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.6px; color: #5C574F">TO'LOV USULI</span>
+<sc-for list="{{ co.methods }}" as="m" hint-placeholder-count="4">
+<button onClick="{{ m.pick }}" style="display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 16px; border-radius: 10px; text-align: left; color: #1C1B19; {{ m.look }}">
+<span style="width: 20px; height: 20px; border-radius: 10px; box-sizing: border-box; flex: none; {{ m.dot }}"></span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 800">{{ m.n }}</span><span style="font-size: 12px; color: #5C574F">{{ m.s }}</span></span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{ co.isCard }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px; animation: fadeIn .2s">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Karta raqami<input type="text" inputmode="numeric" placeholder="8600 0000 0000 0000" style="height: 50px; border: 1px solid #D9D1C3; border-radius: 10px; padding: 0 14px; font-size: 16px; font-family: 'JetBrains Mono', monospace; background: #FFFFFF; color: #1C1B19"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; width: 50%">Amal qilish muddati<input type="text" inputmode="numeric" placeholder="OO/YY" style="height: 50px; border: 1px solid #D9D1C3; border-radius: 10px; padding: 0 14px; font-size: 16px; font-family: 'JetBrains Mono', monospace; background: #FFFFFF; color: #1C1B19"></label>
+</div>
+</sc-if>
+<div style="display: flex; gap: 8px; align-items: flex-end">
+<label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Promokod<input type="text" placeholder="Masalan, BAHOR" style="height: 48px; border: 1px solid #D9D1C3; border-radius: 10px; padding: 0 14px; font-size: 15px; background: #FFFFFF; color: #1C1B19; text-transform: uppercase"></label>
+<button style="height: 48px; padding: 0 16px; border-radius: 10px; border: 1px solid #1C1B19; background: transparent; font-weight: 800; font-size: 14px; color: #1C1B19">Qo'llash</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #E7E1D6; padding-top: 14px; font-size: 15px">
+<div style="display: flex; justify-content: space-between"><span style="color: #5C574F">Kurs narxi</span><span style="font-family: 'JetBrains Mono', monospace">{{ cd.price }} so'm</span></div>
+<div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 17px"><span>Jami</span><span style="font-family: 'JetBrains Mono', monospace">{{ cd.price }} so'm</span></div>
+</div>
+<span style="font-size: 12px; color: #6E685E; line-height: 1.5">To'lov tugmasini bosish bilan foydalanish shartlariga rozilik bildirasiz. To'lov provayder ilovasida tasdiqlanadi.</span>
+</div>
+<div style="padding: 12px 20px 36px; border-top: 1px solid #E7E1D6">
+<button onClick="{{ co.pay }}" style="width: 100%; height: 56px; border-radius: 10px; border: 0; background: #0E6E62; color: #FFFFFF; border-bottom: 4px solid #08493F; font-weight: 800; font-size: 16px">To'lash: {{ cd.price }} so'm</button>
+</div>
+</sc-if>
+<sc-if value="{{ co.isWait }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px">
+<span style="width: 48px; height: 48px; border-radius: 24px; border: 5px solid #DDEFEB; border-top-color: #0E6E62; box-sizing: border-box; animation: spin .8s linear infinite"></span>
+<span style="font-size: 16px; font-weight: 800">To'lov tasdiqlanmoqda...</span>
+</div>
+</sc-if>
+<sc-if value="{{ co.isDone }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; padding: 80px 24px 40px; gap: 24px; animation: pop .3s ease-out">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center">
+<div style="animation: bounce 1.2s ease-in-out 2"><svg width="140" height="140" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 58 L14 8 L50 38 Z" fill="#D9963F"></path><path d="M98 58 L106 8 L70 38 Z" fill="#D9963F"></path><path d="M25 48 L21 21 L43 39 Z" fill="#F6D9B0"></path><path d="M95 48 L99 21 L77 39 Z" fill="#F6D9B0"></path><ellipse cx="60" cy="70" rx="40" ry="34" fill="#E9AE5F"></ellipse><ellipse cx="60" cy="86" rx="25" ry="16" fill="#FBF1E1"></ellipse><path d="M41 66 Q46 60 51 66" stroke="#1C1B19" stroke-width="3" fill="none" stroke-linecap="round"></path><path d="M69 66 Q74 60 79 66" stroke="#1C1B19" stroke-width="3" fill="none" stroke-linecap="round"></path><ellipse cx="60" cy="80" rx="5" ry="3.6" fill="#1C1B19"></ellipse><path d="M50 87 Q60 99 70 87 Z" fill="#1C1B19"></path></svg></div>
+<h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.3px">Kurs ochildi!</h1>
+<p style="margin: 0; font-size: 15px; color: #5C574F; line-height: 1.5">«{{ cd.title }}» kursining barcha darslari va materiallari endi sizda.</p>
+<div style="width: 100%; box-sizing: border-box; padding: 12px 16px; border: 1px solid #E7E1D6; border-radius: 10px; background: #FFFFFF; display: flex; justify-content: space-between; font-size: 13px"><span style="color: #5C574F">Chek raqami</span><span style="font-family: 'JetBrains Mono', monospace">[CHEK-ID]</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<button onClick="{{ nav.videoFromBuy }}" style="height: 56px; border-radius: 10px; border: 0; background: #0E6E62; color: #FFFFFF; border-bottom: 4px solid #08493F; font-weight: 800; font-size: 16px">Birinchi darsni boshlash</button>
+<button onClick="{{ nav.myCourses }}" style="height: 56px; border-radius: 10px; background: #FFFFFF; color: #1C1B19; border: 1px solid #E7E1D6; border-bottom: 4px solid #E7E1D6; font-weight: 800; font-size: 16px">Mening kurslarim</button>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ============ VIDEO ============ -->
+<sc-if value="{{ is.video }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; animation: {{ anim }}">
+<div style="background: #111111; padding-top: 48px">
+<div style="height: 220px; position: relative; display: flex; align-items: center; justify-content: center; background: #1C1B19">
+<span dir="rtl" lang="ar" aria-hidden="true" style="font-family: 'Noto Naskh Arabic', serif; font-size: 96px; line-height: 1.6; color: #3A3833">ح ع</span>
+<button onClick="{{ back }}" aria-label="Orqaga" style="position: absolute; left: 8px; top: 8px; width: 44px; height: 44px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<button onClick="{{ vd.toggle }}" aria-label="{{ vd.aria }}" style="position: absolute; width: 68px; height: 68px; border-radius: 34px; border: 0; background: rgba(251,248,243,.92); color: #1C1B19; display: flex; align-items: center; justify-content: center; padding: 0; transition: opacity .2s; opacity: {{ vd.btnOpacity }}">
+<sc-if value="{{ vd.playing }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></sc-if>
+<sc-if value="{{ vd.paused }}" hint-placeholder-val="{{ true }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg></sc-if>
+</button>
+<div style="position: absolute; left: 12px; right: 12px; bottom: 10px; display: flex; align-items: center; gap: 10px; color: #FBF8F3">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px">{{ vd.time }}</span>
+<span style="flex: 1; height: 4px; background: #4A4740; border-radius: 2px; overflow: hidden"><span style="display: block; height: 4px; background: #5FC4B2; width: {{ vd.pct }}"></span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px">08:30</span>
+</div>
+</div>
+</div>
+<div class="scroll" style="flex: 1; overflow-y: auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.6px; color: #5C574F">TALAFFUZ USTAXONASI · 3-DARS</span>
+<span style="font-size: 22px; font-weight: 800; letter-spacing: -0.2px">Bo'g'iz tovushlari: <span dir="rtl" lang="ar" style="font-family: 'Noto Naskh Arabic', serif; line-height: 1.7">ح</span> va <span dir="rtl" lang="ar" style="font-family: 'Noto Naskh Arabic', serif; line-height: 1.7">ع</span></span>
+<span style="font-size: 14px; color: #5C574F">[O'qituvchi ismi]</span>
+</div>
+<div style="display: flex; flex-direction: column">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.6px; color: #5C574F; padding-bottom: 4px">BO'LIMLAR</span>
+<sc-for list="{{ vd.chapters }}" as="c" hint-placeholder-count="4">
+<button onClick="{{ c.pick }}" style="display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 0; border: 0; border-bottom: 1px solid #E7E1D6; background: transparent; text-align: left; color: #1C1B19">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; width: 44px; {{ c.timeLook }}">{{ c.at }}</span>
+<span style="flex: 1; font-size: 15px; {{ c.look }}">{{ c.t }}</span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.6px; color: #5C574F">DARS MATERIALLARI</span>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #E7E1D6; border-radius: 10px; background: #FFFFFF"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: #5C574F">PDF</span><span style="flex: 1; font-size: 14px; font-weight: 800">Bo'g'iz tovushlari: mashq varag'i</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5C574F">1.2 MB</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #E7E1D6; border-radius: 10px; background: #FFFFFF"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: #5C574F">MP3</span><span style="flex: 1; font-size: 14px; font-weight: 800">ح va ه farqi: 20 ta juftlik</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5C574F">3:40</span></div>
+</div>
+<button onClick="{{ vd.practice }}" style="height: 56px; border-radius: 10px; border: 0; background: #0E6E62; color: #FFFFFF; border-bottom: 4px solid #08493F; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"></path></svg>Modelda mashq qilish</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ PROFILE ============ -->
+<sc-if value="{{ is.profile }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; animation: {{ anim }}">
+<div style="display: flex; align-items: center; gap: 8px; padding: 54px 12px 8px">
+<button onClick="{{ back }}" aria-label="Orqaga" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #5C574F; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<span style="font-size: 18px; font-weight: 800">Profil</span>
+</div>
+<div class="scroll" style="flex: 1; overflow-y: auto; padding: 8px 0 32px">
+<div style="display: flex; align-items: center; gap: 16px; padding: 8px 20px 20px">
+<span style="width: 72px; height: 72px; border-radius: 36px; background: #E9AE5F; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 28px">{{ initial }}</span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 22px; font-weight: 800">{{ displayName }}</span><span style="font-size: 14px; color: #5C574F">Kunlik maqsad: 10 daqiqa</span></span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid #E7E1D6; border-bottom: 1px solid #E7E1D6">
+<div style="padding: 16px 20px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #E7E1D6; border-bottom: 1px solid #E7E1D6"><span style="font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 700">{{ prof.letters }}</span><span style="font-size: 13px; color: #5C574F; font-weight: 700">Harflar o'rganildi</span></div>
+<div style="padding: 16px 20px; display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #E7E1D6"><span style="font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 700">{{ prof.words }}</span><span style="font-size: 13px; color: #5C574F; font-weight: 700">So'z yodlandi</span></div>
+<div style="padding: 16px 20px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #E7E1D6"><span style="font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 700">{{ prof.lessons }}</span><span style="font-size: 13px; color: #5C574F; font-weight: 700">Dars tugatildi</span></div>
+<div style="padding: 16px 20px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 700">{{ prof.courses }}</span><span style="font-size: 13px; color: #5C574F; font-weight: 700">Kurslar</span></div>
+</div>
+<div style="padding: 20px 20px 4px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.6px; color: #5C574F">SOZLAMALAR</span></div>
+<button onClick="{{ nav.myCourses }}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 20px; border: 0; border-bottom: 1px solid #E7E1D6; background: transparent; font-size: 15px; font-weight: 700; color: #1C1B19">Mening kurslarim<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5C574F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<div style="display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 20px; border-bottom: 1px solid #E7E1D6; font-size: 15px; font-weight: 700">Dars eslatmasi<span style="font-family: 'JetBrains Mono', monospace; color: #5C574F; font-weight: 500">20:00</span></div>
+<sc-for list="{{ prof.toggles }}" as="t" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 20px; border-bottom: 1px solid #E7E1D6; font-size: 15px; font-weight: 700">{{ t.n }}
+<button onClick="{{ t.flip }}" role="switch" aria-checked="{{ t.on }}" aria-label="{{ t.n }}" style="width: 52px; height: 32px; border-radius: 16px; border: 0; padding: 3px; display: flex; transition: background .2s; {{ t.track }}"><span style="width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF; transition: transform .2s; {{ t.knob }}"></span></button>
+</div>
+</sc-for>
+<div style="display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 20px; border-bottom: 1px solid #E7E1D6; font-size: 15px; font-weight: 700">Interfeys tili<span style="color: #5C574F; font-weight: 500">O'zbekcha</span></div>
+<button onClick="{{ logout }}" style="margin: 24px 20px 0; width: calc(100% - 40px); height: 52px; border-radius: 10px; border: 1px solid #E7E1D6; background: #FFFFFF; color: #B23A26; font-weight: 800; font-size: 15px">Chiqish</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ TAB BAR ============ -->
+<sc-if value="{{ showTabs }}" hint-placeholder-val="{{ false }}">
+<nav style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; box-sizing: border-box; display: flex; border-top: 1px solid #E7E1D6; background: #FFFFFF; padding: 6px 4px 24px; z-index: 30">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+<button onClick="{{ t.go }}" aria-current="{{ t.current }}" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0; border: 0; background: transparent; font-size: 11px; position: relative; {{ t.look }}">
+<sc-if value="{{ t.active }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -7px; width: 28px; height: 3px; background: #0E6E62; border-radius: 2px"></span></sc-if>
+<sc-if value="{{ t.isHome }}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"></circle><circle cx="18" cy="5" r="2"></circle><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"></path></svg></sc-if>
+<sc-if value="{{ t.isAlpha }}" hint-placeholder-val="{{ false }}"><span dir="rtl" lang="ar" style="font-family: 'Noto Naskh Arabic', serif; font-size: 20px; line-height: 24px; height: 24px">ب</span></sc-if>
+<sc-if value="{{ t.isWords }}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="15" rx="2"></rect><path d="M8 3h11a2 2 0 0 1 2 2v13"></path></svg></sc-if>
+<sc-if value="{{ t.isCourses }}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M10 9l5 3-5 3z"></path></svg></sc-if>
+{{ t.n }}
+</button>
+</sc-for>
+</nav>
+</sc-if>
+
+<div aria-hidden="true" style="position: absolute; bottom: 8px; left: 128px; width: 134px; height: 5px; border-radius: 3px; background: #1C1B19; opacity: .85; z-index: 60; pointer-events: none"></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":430,"height":904}}'>
+const LET = [["ا","Alif","ā",0,"ألف"],["ب","Bā","b",1,"باء"],["ت","Tā","t",1,"تاء"],["ث","Sā","s (th)",1,"ثاء"],["ج","Jīm","j",1,"جيم"],["ح","Ḥā","ḥ",1,"حاء"],["خ","Xā","x",1,"خاء"],["د","Dāl","d",0,"دال"],["ذ","Zāl","z (dh)",0,"ذال"],["ر","Rā","r",0,"راء"],["ز","Zāy","z",0,"زاي"],["س","Sīn","s",1,"سين"],["ش","Shīn","sh",1,"شين"],["ص","Ṣād","ṣ",1,"صاد"],["ض","Ḍād","ḍ",1,"ضاد"],["ط","Ṭā","ṭ",1,"طاء"],["ظ","Ẓā","ẓ",1,"ظاء"],["ع","ʿAyn","ʿ",1,"عين"],["غ","Gʻayn","gʻ",1,"غين"],["ف","Fā","f",1,"فاء"],["ق","Qāf","q",1,"قاف"],["ك","Kāf","k",1,"كاف"],["ل","Lām","l",1,"لام"],["م","Mīm","m",1,"ميم"],["ن","Nūn","n",1,"نون"],["ه","Hā","h",1,"هاء"],["و","Vāv","v (w)",0,"واو"],["ي","Yā","y",1,"ياء"]];
+const EX = {
+  1: [["بَاب","bāb","eshik"],["بَيْت","bayt","uy"],["كَبِير","kabīr","katta"],["قَلْب","qalb","yurak"]],
+  3: [["ثَلَاث","thalāth","uch"],["ثَلْج","thalj","qor"],["مِثَال","mithāl","misol"],["بَحْث","baḥth","tadqiqot"]]
+};
+const TIP = {
+  1: "Ikki lab yopilib, keyin ochiladi. O'zbekcha b ga o'xshaydi, lekin p bo'lib ketmasin.",
+  3: "Til uchini yuqori va pastki tishlar orasiga chiqaring. Inglizcha think so'zidagi th tovushi."
+};
+const IPA = { 0: "/aː/", 1: "/b/", 2: "/t/", 3: "/θ/", 5: "/ħ/", 14: "/dˤ/", 17: "/ʕ/", 20: "/q/" };
+const REST = [96,172,130,148,170,156,205,166,214,214];
+const PR = [
+  { li: 0, pose: "open", hint: "Uzun a tovushi. Og'iz keng ochiq, til og'iz tubida yassi yotadi.", steps: ["Lablar erkin, til tinch.", "Jag' pastga tushadi, til og'iz tubida yassi yotadi.", "Ovoz cho'zib aytiladi: ā."] },
+  { li: 1, pose: "bilabial", hint: "Lab tovushi. O'zbekcha b ga yaqin, lekin hech qachon p bo'lib ketmaydi.", steps: ["Lablar erkin, jag' biroz ochiq.", "Ikki lab to'liq yopiladi, og'izda havo to'planadi.", "Lablar ochiladi, ovoz paychalari titraydi: ba."] },
+  { li: 2, pose: "alveolar", hint: "Til uchi yuqori tishlar ortidagi milkka tegadi. Yumshoq, ovozsiz t.", steps: ["Til erkin, jag' biroz ochiq.", "Til uchi yuqori tish milkiga tegib, havoni to'sadi.", "Til tushadi, havo chiqadi: ta."] },
+  { li: 3, pose: "interdental", hint: "Til uchi tishlar orasida. Inglizcha think so'zidagi th tovushi.", steps: ["Til yassi, jag' biroz ochiq.", "Til uchi yuqori va pastki tishlar orasiga chiqadi.", "Havo til ustidan sizib chiqadi: sa (tha)."] },
+  { li: 4, pose: "postalveolar", hint: "Til old qismi tish milkining orqasiga ko'tariladi. O'zbekcha j ga yaqin.", steps: ["Til erkin.", "Til old qismi milk ortiga tegadi, lablar biroz oldinga cho'ziladi.", "Til sekin ajraladi, ovoz bilan: ja."] },
+  { li: 5, pose: "pharyngeal", hint: "Bo'g'izdan chiqadigan kuchli, shivirli h. O'zbekcha h dan chuqurroq.", steps: ["Og'iz ochiq, til pastda.", "Til ildizi orqaga tortiladi, halqum torayadi.", "Havo ishqalanib chiqadi, ovozsiz: ḥa."] },
+  { li: 6, pose: "uvular", hint: "Til orqasi kichik tilga yaqinlashadi, lekin tegmaydi. O'zbekcha x tovushi.", steps: ["Til erkin.", "Til orqasi kichik tilga yaqinlashib, tor yo'l qoldiradi.", "Havo shu tor yo'ldan ishqalanib chiqadi: xa."] },
+  { li: 7, pose: "alveolar", hint: "Ta bilan bir joyda aytiladi, faqat ovoz bilan. O'zbekcha d.", steps: ["Til erkin.", "Til uchi yuqori tish milkiga tegadi.", "Til tushadi, ovoz paychalari titraydi: da."] },
+  { li: 8, pose: "interdental", hint: "Sā bilan bir xil holat, faqat ovozli. Inglizcha this so'zidagi th.", steps: ["Til yassi, jag' biroz ochiq.", "Til uchi tishlar orasiga chiqadi.", "Havo ovoz bilan sizib chiqadi: za (dha)."] },
+  { li: 9, pose: "trill", hint: "Til uchi milk yonida titraydi. O'zbekcha r ga yaqin.", steps: ["Til erkin.", "Til uchi yuqori milkka yaqin turadi.", "Havo til uchini bir-ikki marta titratadi: ra."] },
+  { li: 10, pose: "sibilant", hint: "Sīn bilan bir xil holat, faqat ovozli. O'zbekcha z.", steps: ["Tishlar deyarli yopiq.", "Til uchi milk ortida, tor yo'l qoladi.", "Havo ovoz bilan hushtak chalib chiqadi: za."] },
+  { li: 11, pose: "sibilant", hint: "Hushtakli s. Til uchi milk ortida, tishlar deyarli yopiq.", steps: ["Tishlar deyarli yopiq, lablar yoyilgan.", "Til uchi milkka juda yaqin, lekin tegmaydi.", "Havo tor yo'ldan hushtak chalib chiqadi: sa."] },
+  { li: 12, pose: "postalveolar", hint: "Jīm bilan bir joy, lekin to'xtamasdan, shivirlab. O'zbekcha sh.", steps: ["Til erkin.", "Til old qismi milk ortiga yaqinlashadi, lablar oldinga.", "Havo keng shivirlab chiqadi: sha."] },
+  { li: 13, pose: "sibilant_emph", hint: "Qalin s. Til uchi Sīn joyida, til ildizi esa orqaga tortiladi.", steps: ["Til erkin.", "Til uchi milk ortida, til tanasi pastga va orqaga tortiladi.", "Qalin, to'q s chiqadi: ṣa."] },
+  { li: 14, pose: "alveolar_emph", hint: "Qalin d. Til uchi tish milkiga tegadi, til ildizi orqaga tortiladi.", steps: ["Til erkin.", "Til uchi yuqori tish milkiga tegadi, til tanasi pastga va orqaga tortiladi.", "Qalin, chuqur d chiqadi: ḍa."] },
+  { li: 15, pose: "alveolar_emph", hint: "Qalin t. Tā joyida, lekin til tanasi pastga va orqaga tortiladi.", steps: ["Til erkin.", "Til uchi milkka tegadi, til ildizi orqaga tortiladi.", "Qalin, to'q t chiqadi: ṭa."] },
+  { li: 16, pose: "interdental_emph", hint: "Qalin dh. Til uchi tishlar orasida, til ildizi orqaga tortiladi.", steps: ["Til yassi.", "Til uchi tishlar orasida, til tanasi orqaga tortiladi.", "Qalin, ovozli tovush chiqadi: ẓa."] },
+  { li: 17, pose: "pharyngeal", hint: "Halqum siqiladi va ovozli tovush chiqadi. O'zbek tilida o'xshashi yo'q.", steps: ["Og'iz ochiq, til pastda.", "Halqum mushaklari siqiladi, til ildizi orqada.", "Siqilgan halqumdan ovoz chiqadi: ʿa."] },
+  { li: 18, pose: "uvular", hint: "Xā bilan bir joyda, faqat ovozli. O'zbekcha g' tovushi.", steps: ["Til erkin.", "Til orqasi kichik tilga yaqinlashadi.", "Havo ovoz bilan ishqalanib chiqadi: g'a."] },
+  { li: 19, pose: "labiodental", hint: "Pastki lab yuqori tishlarga tegadi. O'zbekcha f.", steps: ["Lablar erkin.", "Pastki lab yuqori tishlar uchiga yengil tegadi.", "Havo lab va tish orasidan chiqadi: fa."] },
+  { li: 20, pose: "uvular", hint: "Til orqasi kichik tilga tegadi. O'zbekcha q ga juda yaqin.", steps: ["Til erkin.", "Til orqasi kichik tilga tegib, havoni to'sadi.", "To'siq ochiladi: qa."] },
+  { li: 21, pose: "velar", hint: "Til orqasi yumshoq tanglayga tegadi. O'zbekcha k.", steps: ["Til erkin, uchi pastki tishlar ortida.", "Til orqasi yumshoq tanglayga tegib, havoni to'sadi.", "To'siq ochiladi: ka."] },
+  { li: 22, pose: "lateral", hint: "Til uchi milkka tegadi, havo tilning ikki yonidan chiqadi. O'zbekcha l.", steps: ["Til erkin.", "Til uchi milkka tegadi, til yonlari pastga tushadi.", "Ovoz til yonlaridan oqib chiqadi: la."] },
+  { li: 23, pose: "bilabial", hint: "Lablar yopiq, havo burundan chiqadi. O'zbekcha m.", steps: ["Lablar erkin.", "Ikki lab yopiladi, ovoz burundan chiqadi.", "Lablar ochiladi: ma."] },
+  { li: 24, pose: "alveolar", hint: "Tā joyida, lekin havo burundan chiqadi. O'zbekcha n.", steps: ["Til erkin.", "Til uchi milkka tegadi, ovoz burundan chiqadi.", "Til tushadi: na."] },
+  { li: 25, pose: "open", hint: "Yengil, ovozsiz h. Og'iz ochiq, havo bo'g'izdan erkin chiqadi.", steps: ["Og'iz biroz ochiq.", "Til pastda, halqum ochiq, havo erkin o'tadi.", "Yengil nafas bilan: ha."] },
+  { li: 26, pose: "rounded", hint: "Lablar dumaloq bo'lib oldinga cho'ziladi. Inglizcha w tovushi.", steps: ["Lablar erkin.", "Lablar dumaloqlanib oldinga chiqadi, til orqasi biroz ko'tariladi.", "Lablar ochiladi: wa."] },
+  { li: 27, pose: "palatal", hint: "Til o'rtasi qattiq tanglayga ko'tariladi. O'zbekcha y.", steps: ["Til erkin, uchi pastki tishlar ortida.", "Til o'rtasi qattiq tanglayga yaqinlashadi, lablar yoyiladi.", "Til tushadi: ya."] }
+];
+const QZ = [
+  { say: "ثاء", ans: "ث", opts: ["ت","ث","ب","ن"], txt: "Bu Sā: ustida uchta nuqta, til uchi tishlar orasida." },
+  { say: "تاء", ans: "ت", opts: ["ث","ن","ت","ي"], txt: "Bu Tā: ustida ikkita nuqta." },
+  { say: "باء", ans: "ب", opts: ["ن","ب","ي","ت"], txt: "Bu Bā: ostida bitta nuqta." }
+];
+const MP = [["ب","b"],["ت","t"],["ث","s (th)"],["ن","n"],["ي","y"]];
+const MR = [2,4,0,3,1];
+const WD = [
+  ["كِتَاب","kitāb","kitob","uy","كِتَابٌ جَدِيدٌ","yangi kitob"],
+  ["قَلَم","qalam","ruchka","uy","قَلَمٌ أَزْرَقُ","ko'k ruchka"],
+  ["بَيْت","bayt","uy","uy","بَيْتٌ كَبِيرٌ","katta uy"],
+  ["بَاب","bāb","eshik","uy","بَابٌ مَفْتُوحٌ","ochiq eshik"],
+  ["مِفْتَاح","miftāḥ","kalit","uy","مِفْتَاحٌ صَغِيرٌ","kichkina kalit"],
+  ["سَرِير","sarīr","karavot","uy","سَرِيرٌ مُرِيحٌ","qulay karavot"],
+  ["مَاء","māʾ","suv","ovqat","مَاءٌ بَارِدٌ","sovuq suv"],
+  ["خُبْز","xubz","non","ovqat","خُبْزٌ طَازَجٌ","yangi non"],
+  ["حَلِيب","ḥalīb","sut","ovqat","حَلِيبٌ سَاخِنٌ","issiq sut"],
+  ["تُفَّاح","tuffāḥ","olma","ovqat","تُفَّاحٌ أَحْمَرُ","qizil olma"],
+  ["شَاي","shāy","choy","ovqat","شَايٌ أَخْضَرُ","ko'k choy"],
+  ["سَيَّارَة","sayyāra","mashina","shahar","سَيَّارَةٌ سَرِيعَةٌ","tez mashina"],
+  ["طَائِرَة","ṭāʾira","samolyot","shahar","طَائِرَةٌ كَبِيرَةٌ","katta samolyot"],
+  ["فُنْدُق","funduq","mehmonxona","shahar","فُنْدُقٌ جَمِيلٌ","chiroyli mehmonxona"],
+  ["سُوق","sūq","bozor","shahar","سُوقٌ قَدِيمٌ","eski bozor"],
+  ["مَدْرَسَة","madrasa","maktab","shahar","مَدْرَسَةٌ قَرِيبَةٌ","yaqin maktab"],
+  ["شَمْس","shams","quyosh","tabiat","شَمْسٌ حَارَّةٌ","issiq quyosh"],
+  ["قَمَر","qamar","oy","tabiat","قَمَرٌ جَمِيلٌ","chiroyli oy"],
+  ["بَحْر","baḥr","dengiz","tabiat","بَحْرٌ أَزْرَقُ","moviy dengiz"],
+  ["شَجَرَة","shajara","daraxt","tabiat","شَجَرَةٌ طَوِيلَةٌ","baland daraxt"],
+  ["وَاحِد","vāḥid","bir","raqam","كِتَابٌ وَاحِدٌ","bitta kitob"],
+  ["اِثْنَان","ithnān","ikki","raqam","قَلَمَانِ اِثْنَانِ","ikkita ruchka"],
+  ["ثَلَاثَة","thalātha","uch","raqam","ثَلَاثَةُ بُيُوتٍ","uchta uy"]
+];
+const CR = [
+  { id: "alif", title: "Alifbo asoslari", sub: "28 harf, shakllari va talaffuzi", cat: "harf", glyph: "ا ب ت", bg: "#0E6E62", lessons: 42, games: 60, pdfs: 8, level: "Boshlang'ich", price: null,
+    desc: "Har bir harfni tanish, so'zdagi to'rt shaklini ajratish va to'g'ri talaffuz qilish. Ilovaning asosiy bepul kursi.",
+    learn: ["28 harfni ko'rib tanish va eshitib ajratish", "Harfning so'z boshi, o'rtasi va oxiridagi shakllari", "Til, lab va jag' qayerda turishini 3D modelda ko'rish"] },
+  { id: "talaffuz", title: "Talaffuz ustaxonasi", sub: "Bo'g'iz va qalin tovushlar", cat: "talaffuz", glyph: "ح ع", bg: "#1C1B19", lessons: 24, games: 36, pdfs: 6, level: "Boshlang'ich+", price: "[NARX]",
+    desc: "O'zbek tilida yo'q tovushlar: ح ع ق ض ظ غ. Har bir tovush video, model va ovozli mashq bilan.",
+    learn: ["ح va ه, ع va ا farqini eshitish va aytish", "Qalin (ض ص ط ظ) va ingichka tovushlarni ajratish", "O'z ovozingizni yozib, namuna bilan solishtirish"] },
+  { id: "harakat", title: "Harakatlar va birinchi o'qish", sub: "Fatha, kasra, damma, sukun, shadda", cat: "harf", glyph: "بَ بِ بُ", bg: "#7A4E1E", lessons: 18, games: 24, pdfs: 5, level: "Boshlang'ich", price: "[NARX]",
+    desc: "Qisqa unlilar belgilari bilan bo'g'in va oddiy so'zlarni o'qishni boshlaysiz.",
+    learn: ["Uchta qisqa unli belgisi va cho'ziq unlilar", "Sukun va shaddani to'g'ri o'qish", "Kundalik so'zlarni harakatlari bilan o'qish"] },
+  { id: "soz300", title: "Birinchi 300 so'z", sub: "Uy, ovqat, shahar, vaqt", cat: "soz", glyph: "كِتَاب", bg: "#2F4A6B", lessons: 30, games: 90, pdfs: 10, level: "O'rta", price: "[NARX]",
+    desc: "Eng ko'p ishlatiladigan kundalik so'zlar kartalar va takrorlash tizimi bilan.",
+    learn: ["300 ta kundalik so'z, talaffuzi bilan", "Kartalar orqali oraliq takrorlash", "So'zlarni qisqa iboralarda ishlatish"] },
+  { id: "safar", title: "Sayohat uchun arabcha", sub: "Aeroport, mehmonxona, bozor", cat: "sayohat", glyph: "مَرْحَبًا", bg: "#5B3A5E", lessons: 20, games: 30, pdfs: 4, level: "O'rta", price: "[NARX]",
+    desc: "Sayohatda kerak bo'ladigan iboralar: salomlashish, yo'l so'rash, xarid qilish.",
+    learn: ["Salomlashish va tanishish iboralari", "Yo'l so'rash va transport", "Bozorda narx so'rash va savdolashish"] }
+];
+const MODS = ["Kirish va tayyorgarlik", "Asosiy tovushlar", "Juft tovushlarni farqlash", "Yakuniy mashq va test"];
+const MATS = [["PDF","Harflar jadvali (poster)","A4 · 2 bet · 0.8 MB"],["PDF","Yozuv daftari: 28 harf","A4 · 32 bet · 4.1 MB"],["MP3","28 harf talaffuzi","audio · 6:20"],["PDF","Harakatlar bo'yicha qo'llanma","A4 · 12 bet · 1.6 MB"],["MP3","Kundalik 100 so'z","audio · 14:05"]];
+const CH = [["00:00","Kirish",0],["01:10","ح qayerda hosil bo'ladi",70],["03:40","ع: halqumni siqish",220],["06:20","Farqlash mashqi",380]];
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.timers = [];
+    this.headRef = React.createRef();
+    this.state = {
+      screen: "welcome", hist: [], dir: "tab", name: "",
+      onbStep: 0, onbPicks: [null, null, null],
+      lgStage: "form", lgMethod: "phone",
+      homeSel: 2, lessonDone: false,
+      alphaSel: -1,
+      lesLetter: 3, lesForm: 0, rec: 0,
+      prI: 3, prPhase: 0, prPlaying: false, prLabels: true, prSlow: false, prCut: false, prView: "front", prReady: false, prLayers: { skin: true, bone: true, teeth: true, tongue: true, eyes: true },
+      qi: 0, qPick: null, qChecked: false, qRight: 0,
+      ma: null, mb: null, mDone: [], mBad: null,
+      wq: "", wcat: "all", wOpen: -1,
+      csTab: "catalog", csQ: "", csCat: "all", course: "talaffuz", owned: { alif: true },
+      payMethod: "payme", payStage: "pay", mats: {},
+      vPlaying: false, vT: 134,
+      sound: true, reminders: true
+    };
+  }
+  componentWillUnmount() { this.clearTimers(); if (this.vTimer) clearInterval(this.vTimer); this.dropHead(); }
+  componentDidMount() { this.syncHead(); }
+  componentDidUpdate() {
+    this.syncHead();
+    const sel = this.state.screen === "home" ? this.state.homeSel : -1;
+    const changed = sel !== this.lastSel; this.lastSel = sel;
+    if (changed && sel >= 0) {
+      setTimeout(() => { const el = document.querySelector('[data-pop]'); if (el) el.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, 60);
+    }
+  }
+  dropHead() { if (this.head) { this.head.dispose(); this.head = null; this.headCanvas = null; this.headKey = ""; } }
+  syncHead() {
+    const cv = this.headRef && this.headRef.current;
+    if (!cv || this.state.screen !== "pronounce") { this.dropHead(); return; }
+    if (this.head && this.headCanvas !== cv) this.dropHead();
+    if (!this.head) {
+      if (!window.ArabifyHead) return;
+      this.headCanvas = cv;
+      this.head = window.ArabifyHead.mount(cv, { view: this.state.prView, onReady: () => this.setState({ prReady: true }) });
+      this.headKey = ""; this.viewKey = this.state.prView; this.cutKey = null; this.layerKey = "";
+    }
+    const S = this.state, P = PR[S.prI];
+    const pose = S.prPhase === 1 ? P.pose : S.prPhase === 2 ? "release" : "rest";
+    const k = pose + "|" + S.prI;
+    if (k !== this.headKey) {
+      this.head.setPose(pose, S.prSlow ? 900 : 450);
+      if (this.chipKey !== S.prI) { this.chipKey = S.prI; const ch = cv.ownerDocument.querySelector('[data-chip="' + S.prI + '"]'); if (ch) ch.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); }
+      this.headKey = k;
+    }
+    if (this.viewKey !== S.prView) { this.head.setView(S.prView); this.viewKey = S.prView; }
+    if (this.cutKey !== S.prCut) { this.head.setCut(S.prCut); this.cutKey = S.prCut; }
+    const lk = JSON.stringify(S.prLayers);
+    if (lk !== this.layerKey) { this.head.setLayers(S.prLayers); this.layerKey = lk; }
+  }
+  clearTimers() { this.timers.forEach(t => clearTimeout(t)); this.timers = []; }
+  later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
+  speak(t) {
+    if (!this.state.sound) return;
+    try { const u = new SpeechSynthesisUtterance(t); u.lang = "ar-SA"; u.rate = 0.75; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); } catch (e) {}
+  }
+  stopVideo() { if (this.vTimer) { clearInterval(this.vTimer); this.vTimer = null; } }
+  go(s, extra) { this.stopVideo(); this.setState(Object.assign({ screen: s, hist: this.state.hist.concat([this.state.screen]), dir: "fwd" }, extra || {})); }
+  tab(s, extra) { this.stopVideo(); this.setState(Object.assign({ screen: s, hist: [], dir: "tab"}, extra || {})); }
+  back() {
+    this.stopVideo(); this.clearTimers();
+    const h = this.state.hist.slice(); const prev = h.pop();
+    this.setState({ screen: prev || "home", hist: h, dir: "back", prPlaying: false, rec: 0 });
+  }
+  pron(i) { this.clearTimers(); this.setState({ prI: i, prPhase: 0, prPlaying: false }); }
+  playPron() {
+    if (this.state.prPlaying) { this.clearTimers(); this.setState({ prPlaying: false }); return; }
+    const sp = this.state.prSlow ? 1600 : 900;
+    this.clearTimers();
+    this.setState({ prPlaying: true, prPhase: 0 });
+    this.later(() => this.setState({ prPhase: 1 }), sp * 0.6);
+    this.later(() => { this.setState({ prPhase: 2 }); this.speak(LET[PR[this.state.prI].li][4]); }, sp * 0.6 + sp);
+    this.later(() => this.setState({ prPhase: 0, prPlaying: false }), sp * 0.6 + sp * 2.2);
+  }
+  tp(a) { return "M100 196 L" + a[0] + " " + a[1] + " Q" + a[2] + " " + a[3] + " " + a[4] + " " + a[5] + " Q" + a[6] + " " + a[7] + " " + a[8] + " " + a[9] + " L208 258 Q150 240 100 196 Z"; }
+
+  renderVals() {
+    const S = this.state;
+    const sc = S.screen;
+    const is = {}; ["welcome","onboard","login","home","alphabet","letter","pronounce","quiz","match","complete","words","courses","course","checkout","video","profile"].forEach(k => is[k] = sc === k);
+    const anim = S.dir === "fwd" ? "slideIn .3s ease-out" : S.dir === "back" ? "slideBack .3s ease-out" : "fadeIn .25s ease-out";
+    const TEAL = "background: #0E6E62; color: #FFFFFF; border-bottom: 4px solid #08493F";
+    const OFF = "background: #EFEAE1; color: #6E685E; cursor: default";
+    const selLook = "border: 2px solid #0E6E62; background: #DDEFEB";
+    const idleLook = "border: 2px solid #E7E1D6; background: #FFFFFF";
+    const pill = (on) => on ? "border: 0; background: #1C1B19; color: #FBF8F3" : "border: 1px solid #E7E1D6; background: #FFFFFF; color: #1C1B19";
+
+    const nav = {
+      onboard: () => this.go("onboard"), login: () => this.go("login", { lgStage: "form" }),
+      homeTab: () => this.tab("home"), coursesTab: () => this.tab("courses"), alphabetTab: () => this.tab("alphabet"),
+      profile: () => this.go("profile"), quiz: () => this.go("quiz", { qi: 0, qPick: null, qChecked: false, qRight: 0 }),
+      complete: () => this.go("complete"), video: () => this.go("video"), checkout: () => this.go("checkout", { payStage: "pay" }),
+      videoFromBuy: () => this.setState({ screen: "video", hist: ["courses"], dir: "fwd" }),
+      myCourses: () => this.tab("courses", { csTab: "mine" })
+    };
+
+    // onboarding
+    const OS = [
+      { q: "Arab tilini nima uchun o'rganmoqchisiz?", o: [["س","Sayohat","Arab davlatlarida yo'l topish va gaplashish"],["ع","O'qish va ish","Universitet, ish yoki biznes uchun"],["ث","Madaniyat va qiziqish","Kitoblar, filmlar, yangi til"],["؟","Boshqa sabab","Shunchaki sinab ko'rmoqchiman"]] },
+      { q: "Arab harflarini qanchalik bilasiz?", o: [["ا","Umuman bilmayman","Alifdan boshlaymiz"],["ب","Bir nechtasini taniyman","Qisqa test bilan darajangizni aniqlaymiz"],["ج","O'qiy olaman","Talaffuzni tuzatishga e'tibor beramiz"]] },
+      { q: "Kuniga qancha vaqt ajratasiz?", o: [["٥","5 daqiqa","Yengil: bitta qisqa dars"],["١٠","10 daqiqa","Oddiy: dars va takrorlash"],["١٥","15 daqiqa","Jiddiy: dars, o'yin va so'zlar"],["٢٠","20 daqiqa","Kuchli: hamma mashqlar"]] }
+    ];
+    const os = S.onbStep, oc = S.onbPicks[os];
+    const onb = {
+      question: OS[os].q, progress: ((os + 1) / 3 * 100) + "%", stepLabel: (os + 1) + "/3",
+      options: OS[os].o.map((o, i) => ({ glyph: o[0], title: o[1], sub: o[2], selected: oc === i, look: oc === i ? selLook : idleLook,
+        pick: () => { const p = S.onbPicks.slice(); p[os] = i; this.setState({ onbPicks: p }); } })),
+      disabled: oc === null, ctaLook: oc === null ? OFF : TEAL, cta: os === 2 ? "Rejamni yaratish" : "Davom etish",
+      next: () => { if (oc === null) return; if (os < 2) this.setState({ onbStep: os + 1 }); else this.go("login", { lgStage: "form" }); },
+      back: () => { if (os === 0) this.back(); else this.setState({ onbStep: os - 1 }); }
+    };
+
+    // login
+    const on = "background: #FFFFFF; color: #1C1B19", off = "background: transparent; color: #5C574F";
+    const lg = {
+      isForm: S.lgStage === "form", isOtp: S.lgStage === "otp", phone: S.lgMethod === "phone", email: S.lgMethod === "email",
+      phoneTab: S.lgMethod === "phone" ? on : off, emailTab: S.lgMethod === "email" ? on : off,
+      usePhone: () => this.setState({ lgMethod: "phone" }), useEmail: () => this.setState({ lgMethod: "email" }),
+      toOtp: () => this.setState({ lgStage: "otp" }), onName: (e) => this.setState({ name: e.target.value }),
+      back: () => { if (S.lgStage === "otp") this.setState({ lgStage: "form" }); else this.back(); }
+    };
+    const displayName = S.name.trim() || "Aziza";
+
+    // home path
+    const ld = S.lessonDone;
+    const RAW = [
+      { k: "done", g: "ا", label: "Alif", desc: "Tugatilgan. O'yin bilan takrorlashingiz mumkin.", cta: "Takrorlash", act: nav.quiz, dx: 0 },
+      { k: "done", g: "ب", label: "Bā", desc: "Tugatilgan. Lablar yopilib ochiladi.", cta: "Qayta ko'rish", act: () => this.go("letter", { lesLetter: 1, lesForm: 0, rec: 0 }), dx: -64 },
+      { k: ld ? "done" : "current", g: "ت ث", label: "Tā va Sā", desc: "Yangi dars: 2 harf, til va jag' modeli, 2 ta o'yin. Taxminan 6 daqiqa.", cta: ld ? "Qayta ko'rish" : "Darsni boshlash", act: () => this.go("letter", { lesLetter: 3, lesForm: 0, rec: 0 }), dx: -88 },
+      { k: ld ? "current" : "locked", g: "ج", label: "Jīm, Ḥā, Xā", desc: "Uchta o'xshash harf: nuqta qayerda turishiga qarang.", cta: "Darsni boshlash", act: () => this.go("pronounce", { prI: 5, prPhase: 0 }), dx: -32 },
+      { k: "locked", g: "", label: "Juftini top", desc: "Avval oldingi darsni tugating.", dx: 40 },
+      { k: "locked", g: "", label: "Dāl va Zāl", desc: "Avval oldingi darsni tugating.", dx: 80 },
+      { k: "locked", g: "", label: "Bo'lim testi", desc: "7 harfni tanib, to'g'ri aytib bering.", dx: 32 }
+    ];
+    const home = {
+      pct: ld ? "57%" : "29%", count: ld ? "4/7" : "2/7",
+      nodes: RAW.map((n, i) => ({
+        glyph: n.g, label: n.label, title: n.label, desc: n.desc, cta: n.cta || "", dx: n.dx, popShift: (-120 - n.dx) + "px", z: S.homeSel === i ? 5 : 1,
+        isDone: n.k === "done", isCurrent: n.k === "current", isLocked: n.k === "locked", canGo: n.k !== "locked", open: S.homeSel === i,
+        aria: n.label + (n.k === "locked" ? ", yopiq" : n.k === "done" ? ", tugatilgan" : ", joriy dars"),
+        labelColor: n.k === "locked" ? "#6E685E" : "#1C1B19",
+        look: n.k === "done" ? "background: #0E6E62; border-bottom: 6px solid #08493F" :
+              n.k === "current" ? "background: #1C1B19; color: #FBF8F3; border-bottom: 6px solid #000000; outline: 6px solid #BFE0D9; outline-offset: 3px; animation: pulse 1.6s ease-in-out infinite" :
+              "background: #EFEAE1; border-bottom: 6px solid #DDD5C7",
+        pick: () => this.setState({ homeSel: S.homeSel === i ? -1 : i }),
+        go: n.act || (() => {})
+      }))
+    };
+
+    // alphabet
+    const progOf = (i) => (i < 2 ? 100 : i < 4 ? (ld ? 100 : 40) : 0);
+    const formsOf = (i, labels) => { const g = LET[i][0], c = LET[i][3]; const f = c ? [g, g + "ـ", "ـ" + g + "ـ", "ـ" + g] : [g, g, "ـ" + g, "ـ" + g]; return f.map((x, k) => ({ g: x, l: labels[k] })); };
+    const FL = ["Alohida", "Boshida", "O'rtada", "Oxirida"];
+    const ai = S.alphaSel;
+    const prIndexOf = (li) => { const k = PR.findIndex(p => p.li === li); return k < 0 ? 0 : k; };
+    const alpha = {
+      learned: ld ? 4 : 2,
+      letters: LET.map((l, i) => ({ glyph: l[0], name: l[1], prog: progOf(i) + "%", look: ai === i ? "border: 2px solid #0E6E62; background: #DDEFEB" : "",
+        pick: () => { this.setState({ alphaSel: i }); this.speak(l[4]); } })),
+      open: ai >= 0,
+      cur: ai >= 0 ? { glyph: LET[ai][0], name: LET[ai][1], tr: LET[ai][2] } : { glyph: "", name: "", tr: "" },
+      forms: ai >= 0 ? formsOf(ai, FL) : [],
+      close: () => this.setState({ alphaSel: -1 }),
+      say: () => ai >= 0 && this.speak(LET[ai][4]),
+      to3d: () => { const k = prIndexOf(ai); this.setState({ alphaSel: -1 }); this.go("pronounce", { prI: k, prPhase: 0 }); },
+      lesson: () => { this.setState({ alphaSel: -1 }); this.go("letter", { lesLetter: ai, lesForm: 0, rec: 0 }); }
+    };
+
+    // letter lesson
+    const L = S.lesLetter, ex = EX[L];
+    const les = {
+      glyph: LET[L][0], name: LET[L][1], tr: LET[L][2], ipa: IPA[L] || "", tip: TIP[L] || "Bu harf uchun batafsil dars tez orada qo'shiladi.",
+      forms: formsOf(L, FL).map((f, k) => Object.assign(f, { look: S.lesForm === k ? selLook : idleLook, pick: () => this.setState({ lesForm: k }) })),
+      hasEx: !!ex, ex: ex ? { w: ex[S.lesForm][0], t: ex[S.lesForm][1], m: ex[S.lesForm][2] } : { w: "", t: "", m: "" },
+      say: () => this.speak(LET[L][4]), sayEx: () => ex && this.speak(ex[S.lesForm][0]),
+      to3d: () => this.go("pronounce", { prI: prIndexOf(L), prPhase: 0 }),
+      rec: () => { if (S.rec === 1) return; this.setState({ rec: 1 }); this.later(() => this.setState({ rec: 2 }), 1800); },
+      listening: S.rec === 1, heard: S.rec === 2
+    };
+
+    // pronunciation
+    const P = PR[S.prI], ph = S.prPhase;
+    const PHN = ["Tayyorlanish", "Talaffuz nuqtasi", "Qo'yib yuborish"];
+    const LAYN = [["skin", "Teri"], ["bone", "Suyak"], ["teeth", "Tishlar"], ["tongue", "Til"], ["eyes", "Ko'z"]];
+    const VIEWN = [["front", "Old"], ["mouth", "Og'iz"], ["side", "Yon"]];
+    const small = (on) => on ? "border: 0; background: #0E6E62; color: #FFFFFF" : "border: 1px solid #E7E1D6; background: #FFFFFF; color: #1C1B19";
+    const pr = {
+      ref: this.headRef, loading: !S.prReady,
+      chips: PR.map((p, i) => ({ i: String(i), g: LET[p.li][0], look: pill(S.prI === i), aria: LET[p.li][1], pick: () => this.pron(i) })),
+      phaseNum: ph + 1, playing: S.prPlaying, paused: !S.prPlaying,
+      playLabel: S.prPlaying ? "To'xtatish" : "Harakatni ko'rsatish",
+      phases: PHN.map((n, i) => ({ label: n, look: ph === i ? "border: 0; background: #0E6E62; color: #FFFFFF" : "border: 1px solid #E7E1D6; background: #FFFFFF; color: #1C1B19",
+        pick: () => { this.clearTimers(); this.setState({ prPhase: i, prPlaying: false }); } })),
+      phaseTitle: (ph + 1) + "-QADAM · " + PHN[ph].toUpperCase(), step: P.steps[ph], hint: LET[P.li][1] + ". " + P.hint,
+      name: LET[P.li][1], glyph: LET[P.li][0],
+      aria: LET[P.li][1] + " harfi talaffuzi: aylantirsa bo'ladigan 3D bosh modeli",
+      play: () => this.playPron(), say: () => this.speak(LET[P.li][4]),
+      layers: LAYN.map(([k, n]) => ({ label: n, look: small(S.prLayers[k]), pressed: S.prLayers[k] ? "true" : "false",
+        pick: () => this.setState({ prLayers: Object.assign({}, S.prLayers, { [k]: !S.prLayers[k] }) }) })),
+      views: VIEWN.map(([k, n]) => ({ label: n, look: S.prView === k ? "border: 0; background: #1C1B19; color: #FBF8F3" : "border: 1px solid #E7E1D6; background: #FFFFFF; color: #1C1B19",
+        pick: () => this.setState({ prView: k }) })),
+      toggleCut: () => this.setState({ prCut: !S.prCut, prView: !S.prCut ? "side" : S.prView }), cutLook: pill(S.prCut),
+      toggleSlow: () => this.setState({ prSlow: !S.prSlow }), slowLook: pill(S.prSlow)
+    };
+
+    // quiz
+    const Q = QZ[S.qi], right = S.qPick === Q.ans;
+    const qz = {
+      pct: ((S.qi + (S.qChecked ? 1 : 0)) / QZ.length * 100) + "%", label: (S.qi + 1) + "/" + QZ.length,
+      say: () => this.speak(Q.say),
+      opts: Q.opts.map(g => {
+        let look = idleLook + "; border-bottom-width: 5px";
+        if (!S.qChecked && S.qPick === g) look = selLook + "; border-bottom-width: 5px";
+        if (S.qChecked && g === Q.ans) look = "border: 2px solid #0E6E62; background: #DDEFEB; border-bottom-width: 5px";
+        if (S.qChecked && S.qPick === g && !right) look = "border: 2px solid #B23A26; background: #FBE6E2; border-bottom-width: 5px; animation: shake .3s";
+        return { g, look, pick: () => { if (!S.qChecked) { this.setState({ qPick: g }); } } };
+      }),
+      unchecked: !S.qChecked, checked: S.qChecked, noPick: S.qPick === null, ctaLook: S.qPick === null ? OFF : TEAL,
+      check: () => { if (S.qPick === null) return; this.setState({ qChecked: true, qRight: S.qRight + (right ? 1 : 0) }); },
+      right, wrong: !right,
+      panelLook: right ? "background: #DDEFEB" : "background: #FBE6E2",
+      fbColor: right ? "#0B4A42" : "#8E2B1B", fbTitle: right ? "Barakalla!" : "Deyarli topdingiz",
+      fbText: right ? Q.txt : "To'g'ri javob: " + Q.ans + ". " + Q.txt,
+      nextLook: right ? "background: #0E6E62; border-bottom: 4px solid #08493F" : "background: #B23A26; border-bottom: 4px solid #7D2618",
+      next: () => { if (S.qi < QZ.length - 1) this.setState({ qi: S.qi + 1, qPick: null, qChecked: false }); else this.go("match", { ma: null, mb: null, mDone: [], mBad: null }); }
+    };
+    const acc = Math.round((S.qRight + 5) / (QZ.length + 5) * 100);
+
+    // match
+    const tryMatch = (a, b) => {
+      if (a === null || b === null) return;
+      if (a === b) { this.setState({ mDone: S.mDone.concat([a]), ma: null, mb: null }); this.speak(LET[[1,2,3,24,27][a]][4]); }
+      else { this.setState({ mBad: [a, b], ma: null, mb: null }); this.later(() => this.setState({ mBad: null }), 600); }
+    };
+    const mlook = (done, sel, bad) => done ? "border: 2px solid #CDE6E0; background: #EEF6F4; color: #7FA9A1; cursor: default" :
+      bad ? "border: 2px solid #B23A26; background: #FBE6E2; color: #1C1B19; animation: shake .3s" :
+      sel ? "border: 2px solid #0E6E62; background: #DDEFEB; color: #1C1B19; border-bottom-width: 4px" : "border: 2px solid #E7E1D6; background: #FFFFFF; color: #1C1B19; border-bottom-width: 4px";
+    const mt = {
+      count: S.mDone.length + "/5", pct: (S.mDone.length / 5 * 100) + "%", finished: S.mDone.length === 5,
+      left: MP.map((p, i) => { const d = S.mDone.includes(i); return { g: p[0], done: d, look: mlook(d, S.ma === i, S.mBad && S.mBad[0] === i),
+        pick: () => { if (d) return; if (S.mb !== null) tryMatch(i, S.mb); else this.setState({ ma: i }); } }; }),
+      right: MR.map(i => { const d = S.mDone.includes(i); return { t: MP[i][1], done: d, look: mlook(d, S.mb === i, S.mBad && S.mBad[1] === i),
+        pick: () => { if (d) return; if (S.ma !== null) tryMatch(S.ma, i); else this.setState({ mb: i }); } }; })
+    };
+
+    // dictionary
+    const WC = [["all","Hammasi"],["uy","Uy"],["ovqat","Ovqat"],["shahar","Shahar"],["tabiat","Tabiat"],["raqam","Raqamlar"]];
+    const strip = (x) => x.replace(/[\u064B-\u0652\u0670]/g, "").toLowerCase();
+    const wq = strip(S.wq.trim());
+    const wlist = WD.map((w, i) => ({ w, i })).filter(o => (S.wcat === "all" || o.w[3] === S.wcat) && (!wq || [o.w[0], o.w[1], o.w[2]].some(x => strip(x).includes(wq))));
+    const wd = {
+      count: WD.length, q: S.wq, onQ: (e) => this.setState({ wq: e.target.value, wOpen: -1 }),
+      cats: WC.map(c => ({ n: c[1], look: pill(S.wcat === c[0]), pick: () => this.setState({ wcat: c[0], wOpen: -1 }) })),
+      list: wlist.map(o => { const open = S.wOpen === o.i; return { w: o.w[0], t: o.w[1], m: o.w[2], e: o.w[4], em: o.w[5],
+        catName: (WC.find(c => c[0] === o.w[3]) || ["", ""])[1], open, expanded: open ? "true" : "false", bg: open ? "background: #F4EFE6" : "",
+        sayLabel: o.w[2] + " so'zini tinglash", say: () => this.speak(o.w[0]),
+        toggle: () => this.setState({ wOpen: open ? -1 : o.i }) }; }),
+      empty: wlist.length === 0, reset: () => this.setState({ wq: "", wcat: "all" })
+    };
+
+    // courses
+    const ownedOf = (c) => !!S.owned[c.id];
+    const priceText = (c) => ownedOf(c) ? "Sizda bor" : c.price ? c.price + " so'm" : "Bepul";
+    const q = S.csQ.trim().toLowerCase();
+    const CATS = [["all","Hammasi"],["harf","Harflar"],["talaffuz","Talaffuz"],["soz","So'zlar"],["sayohat","Sayohat"]];
+    const filtered = CR.filter(c => (S.csCat === "all" || c.cat === S.csCat) && (!q || (c.title + " " + c.sub).toLowerCase().includes(q)));
+    const openCourse = (c) => () => this.go("course", { course: c.id });
+    const cs = {
+      tabs: [["catalog","Katalog"],["mine","Mening kurslarim"],["materials","Materiallar"]].map(t => ({ n: t[1], look: S.csTab === t[0] ? on : off, pick: () => this.setState({ csTab: t[0] }) })),
+      isCatalog: S.csTab === "catalog", isMine: S.csTab === "mine", isMaterials: S.csTab === "materials",
+      q: S.csQ, onQ: (e) => this.setState({ csQ: e.target.value }),
+      cats: CATS.map(c => ({ n: c[1], look: pill(S.csCat === c[0]), pick: () => this.setState({ csCat: c[0] }) })),
+      list: filtered.map(c => ({ title: c.title, sub: c.sub, glyph: c.glyph, bg: c.bg, meta: c.lessons + " dars · " + c.level, priceText: priceText(c),
+        priceLook: ownedOf(c) ? "color: #0E6E62" : c.price ? "color: #1C1B19" : "color: #0E6E62", open: openCourse(c) })),
+      empty: filtered.length === 0,
+      mine: CR.filter(ownedOf).map(c => ({ title: c.title, glyph: c.glyph, bg: c.bg, progW: (c.id === "alif" ? (ld ? 14 : 10) : 0) + "%", open: openCourse(c) })),
+      toCatalog: () => this.setState({ csTab: "catalog" }),
+      materials: MATS.map((m, i) => { const got = !!S.mats[i]; return { kind: m[0], n: m[1], meta: m[2], got, notGot: !got, aria: got ? m[1] + ": yuklab olingan" : m[1] + ": yuklab olish",
+        look: got ? "border: 0; background: #0E6E62; color: #FFFFFF" : "border: 1px solid #E7E1D6; background: #FFFFFF; color: #1C1B19",
+        get: () => { const n = Object.assign({}, S.mats); n[i] = !got; this.setState({ mats: n }); } }; })
+    };
+    const C = CR.find(c => c.id === S.course) || CR[1];
+    const owned = ownedOf(C);
+    const per = Math.round(C.lessons / 4);
+    const cd = {
+      title: C.title, glyph: C.glyph, bg: C.bg, desc: C.desc, lessons: C.lessons, games: C.games, pdfs: C.pdfs, levelCaps: C.level.toUpperCase(),
+      price: C.price || "0", owned, notOwned: !owned,
+      learn: C.learn.map(t => ({ t })),
+      modules: MODS.map((m, i) => ({ n: "0" + (i + 1), t: m, meta: (i === 3 ? C.lessons - per * 3 : per) + " dars",
+        tag: i === 0 ? (owned ? "Ochiq" : "1-dars bepul") : (owned ? "Ochiq" : "Yopiq"),
+        tagLook: (i === 0 || owned) ? "color: #0E6E62" : "color: #6E685E",
+        go: () => { if (i === 0 || owned) this.go("video"); else this.go("checkout", { payStage: "pay" }); } }))
+    };
+    const MET = [["payme","Payme","Ilovada tasdiqlash"],["click","Click","Ilovada tasdiqlash"],["uzum","Uzum Bank","Ilovada tasdiqlash"],["card","Bank kartasi","Uzcard yoki Humo"]];
+    const co = {
+      isPay: S.payStage === "pay", isWait: S.payStage === "wait", isDone: S.payStage === "done", isCard: S.payMethod === "card",
+      methods: MET.map(m => { const a = S.payMethod === m[0]; return { n: m[1], s: m[2], look: a ? selLook : idleLook,
+        dot: a ? "border: 6px solid #0E6E62; background: #FFFFFF" : "border: 2px solid #B9B1A4", pick: () => this.setState({ payMethod: m[0] }) }; }),
+      pay: () => { this.setState({ payStage: "wait" }); this.later(() => { const o = Object.assign({}, this.state.owned); o[C.id] = true; this.setState({ payStage: "done", owned: o }); }, 1500); }
+    };
+
+    // video
+    const vt = S.vT, mm = (s) => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+    const curCh = CH.reduce((a, c, i) => (vt >= c[2] ? i : a), 0);
+    const vd = {
+      playing: S.vPlaying, paused: !S.vPlaying, aria: S.vPlaying ? "Pauza" : "Ijro etish", btnOpacity: S.vPlaying ? 0.35 : 1,
+      time: mm(vt), pct: (vt / 510 * 100) + "%",
+      toggle: () => {
+        if (S.vPlaying) { this.stopVideo(); this.setState({ vPlaying: false }); return; }
+        this.setState({ vPlaying: true });
+        this.vTimer = setInterval(() => { const t = this.state.vT + 1; if (t >= 510) { this.stopVideo(); this.setState({ vT: 510, vPlaying: false }); } else this.setState({ vT: t }); }, 250);
+      },
+      chapters: CH.map((c, i) => ({ at: c[0], t: c[1], look: i === curCh ? "font-weight: 800; color: #0E6E62" : "font-weight: 700; color: #1C1B19",
+        timeLook: i === curCh ? "color: #0E6E62" : "color: #5C574F", pick: () => this.setState({ vT: c[2] }) })),
+      practice: () => this.go("pronounce", { prI: 5, prPhase: 0 })
+    };
+
+    // profile
+    const prof = {
+      letters: (ld ? 4 : 2) + "/28", words: 24, lessons: ld ? 10 : 9, courses: Object.keys(S.owned).length,
+      toggles: [["Ovozli talaffuz", "sound"], ["Kunlik eslatma", "reminders"]].map(t => { const v = !!S[t[1]]; return { n: t[0], on: v ? "true" : "false",
+        track: v ? "background: #0E6E62" : "background: #D9D1C3", knob: v ? "transform: translateX(20px)" : "", flip: () => { const o = {}; o[t[1]] = !v; this.setState(o); } }; })
+    };
+
+    // tabs
+    const TABS = [["home","Yo'l"],["alphabet","Harflar"],["words","Lug'at"],["courses","Kurslar"]];
+    const showTabs = ["home","alphabet","words","courses"].includes(sc);
+    const tabs = TABS.map(t => ({ n: t[1], active: sc === t[0], current: sc === t[0] ? "page" : "false",
+      look: sc === t[0] ? "color: #0E6E62; font-weight: 800" : "color: #5C574F; font-weight: 700",
+      isHome: t[0] === "home", isAlpha: t[0] === "alphabet", isWords: t[0] === "words", isCourses: t[0] === "courses",
+      go: () => this.tab(t[0], { alphaSel: -1 }) }));
+
+    return {
+      is, anim, nav, onb, lg, home, alpha, les, pr, qz, mt, wd, cs, cd, co, vd, prof, tabs, showTabs, acc,
+      name: S.name, displayName, initial: displayName.charAt(0).toUpperCase(),
+      back: () => this.back(),
+      finishLesson: () => this.tab("home", { lessonDone: true, homeSel: 3 }),
+      retryQuiz: () => this.go("quiz", { qi: 0, qPick: null, qChecked: false, qRight: 0 }),
+      logout: () => this.setState({ screen: "welcome", hist: [], dir: "back", onbStep: 0, onbPicks: [null, null, null] })
+    };
+  }
+}
+</script>
+</body>
+</html>
