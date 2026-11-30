@@ -1,0 +1,8 @@
+// Ildiz build fayli: faqat pluginlar versiyasini e'lon qiladi.
+// Har bir plugin "app" modulida yoqiladi.
+plugins {
+    id("com.android.application") version "8.10.1" apply false
+    id("org.jetbrains.kotlin.android") version "2.1.21" apply false
+    id("org.jetbrains.kotlin.plugin.compose") version "2.1.21" apply false
+    id("io.github.takahirom.roborazzi") version "1.43.1" apply false
+}

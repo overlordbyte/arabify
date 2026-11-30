@@ -1,0 +1,31 @@
+<!doctype html>
+<!--
+  3D bosh modeli sahifasi. Android ilovasi uni WebView ichida ochadi.
+  Model va ko'rsatuvchi kod prototipdagi bilan bir xil (design/prototip).
+  Kotlin tomondan chaqiriladi: head.setPose(...), head.setView(...), head.setCut(...), head.setLayers(...)
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+  canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+</style>
+<script>
+  window.ARABIFY_HEAD_URL = "https://appassets.androidplatform.net/assets/head/arabify_head.glb";
+</script>
+<script src="arabify-head-viewer.js"></script>
+</head>
+<body>
+<canvas id="head"></canvas>
+<script>
+  var head = window.ArabifyHead.mount(document.getElementById("head"), {
+    view: "front",
+    onReady: function () {
+      if (window.Android) window.Android.onReady();
+    }
+  });
+</script>
+</body>
+</html>
