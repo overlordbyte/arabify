@@ -20,6 +20,7 @@
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body, #root { height: 100%; }
+html { background: var(--bg); }
 body { margin: 0; background: var(--outer); color: var(--text); font: 16px/1.45 Manrope, system-ui, sans-serif; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
 a { color: var(--brand); text-decoration: none; }
 button, input { font: inherit; color: inherit; }
@@ -35,7 +36,7 @@ p { margin: 8px 0; }
 .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .between { justify-content: space-between; }
 
 /* ---- Ilova qobig'i: telefonda to'liq ekran, kompyuterda markazda telefon ustuni ---- */
-.app { position: relative; display: flex; flex-direction: column; height: 100dvh; max-width: 480px; margin: 0 auto; background: var(--bg); overflow: hidden; }
+.app { position: relative; display: flex; flex-direction: column; height: 100vh; height: 100dvh; max-width: 480px; margin: 0 auto; background: var(--bg); overflow: hidden; }
 @media (min-width: 520px) { .app { box-shadow: 0 0 0 1px var(--line), 0 20px 60px rgba(0,0,0,.18); } }
 .screen { scrollbar-width: none; flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-top: env(safe-area-inset-top); }
 .page { padding: 4px 16px 28px; animation: in .18s ease-out; } .page.tight { padding-top: 0; }

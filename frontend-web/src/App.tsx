@@ -27,8 +27,9 @@ export default function App() {
     applyTheme(settings.theme);
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const h = () => settings.theme === "system" && applyTheme("system");
-    mq.addEventListener("change", h);
-    return () => mq.removeEventListener("change", h);
+    // Eski Safari faqat addListener'ni biladi
+    if (mq.addEventListener) mq.addEventListener("change", h); else mq.addListener(h);
+    return () => { if (mq.removeEventListener) mq.removeEventListener("change", h); else mq.removeListener(h); };
   }, [settings.theme]);
   useEffect(() => screen.current?.scrollTo(0, 0), [pathname]);
 
