@@ -1,0 +1,61 @@
+# Arabify — server (arabify.hihi.uz) uchun compose. Maxfiy qiymat YO'Q: hammasi .env dan.
+# Lokal ishlab chiqish uchun docker-compose.yml ishlatiladi (o'z postgres + minio bilan).
+# Serverda ularning o'rniga umumiy `postgres` va `minio` konteynerlari (stack-net) ishlatiladi,
+# hech qanday host port ochilmaydi: internetga faqat Caddy chiqadi.
+#   cd /volumes/server-stack/arabify && docker compose up -d --build
+# (.env ichidagi COMPOSE_FILE=docker-compose.server.yml shu faylni tanlaydi)
+
+services:
+  backend:
+    build: ./backend
+    image: arabify-backend:latest
+    container_name: arabify-backend
+    restart: unless-stopped
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/arabify_app
+      DB_USER: arabify_app
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD ni .env da bering}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET ni .env da bering}
+      FIRST_ADMIN_USERNAME: ${FIRST_ADMIN_USERNAME:-admin}
+      FIRST_ADMIN_PASSWORD: ${FIRST_ADMIN_PASSWORD:-}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-arabify_bot}
+      TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:?TELEGRAM_WEBHOOK_SECRET ni .env da bering}
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_PUBLIC_ENDPOINT: ${MINIO_PUBLIC_ENDPOINT:-https://minio.hihi.uz}
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:?MINIO_ACCESS_KEY ni .env da bering}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:?MINIO_SECRET_KEY ni .env da bering}
+      MINIO_BUCKET: ${MINIO_BUCKET:-arabify}
+      ADMIN_ORIGINS: ${ADMIN_ORIGINS:-https://arabify.hihi.uz}
+      API_DOCS_ENABLED: ${API_DOCS_ENABLED:-false}
+      JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=70
+    healthcheck:
+      # eclipse-temurin:21-jre da curl/wget yo'q — bash /dev/tcp bilan
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /actuator/health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '\"UP\"' <&3"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 90s
+    deploy:
+      resources:
+        limits:
+          memory: 768m
+    networks: [stack-net]
+
+  admin:
+    build: ./frontend-admin
+    image: arabify-admin:latest
+    container_name: arabify-admin
+    restart: unless-stopped
+    depends_on: [backend]
+    deploy:
+      resources:
+        limits:
+          memory: 64m
+    networks: [stack-net]
+
+networks:
+  stack-net:
+    name: stack-net
+    external: true
