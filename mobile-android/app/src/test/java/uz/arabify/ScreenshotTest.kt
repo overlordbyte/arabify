@@ -119,8 +119,8 @@ class ScreenshotTest {
     fun s03_login() = shoot("03_login") {
         LoginContent(
             state = LoginUiState(name = "Aziza"),
-            onBack = {}, onUsePhone = {}, onUseEmail = {}, onNameChange = {}, onPhoneChange = {},
-            onEmailChange = {}, onCodeChange = {}, onGetCode = {}, onSocialLogin = {}, onConfirm = {},
+            onBack = {}, onNameChange = {}, onPhoneChange = {}, onCodeChange = {},
+            onGetCode = {}, onOpenBot = {}, onConfirm = {},
         )
     }
 
@@ -128,8 +128,8 @@ class ScreenshotTest {
     fun s03b_loginCode() = shoot("03b_login_code") {
         LoginContent(
             state = LoginUiState(showCodeStep = true, code = "12"),
-            onBack = {}, onUsePhone = {}, onUseEmail = {}, onNameChange = {}, onPhoneChange = {},
-            onEmailChange = {}, onCodeChange = {}, onGetCode = {}, onSocialLogin = {}, onConfirm = {},
+            onBack = {}, onNameChange = {}, onPhoneChange = {}, onCodeChange = {},
+            onGetCode = {}, onOpenBot = {}, onConfirm = {},
         )
     }
 

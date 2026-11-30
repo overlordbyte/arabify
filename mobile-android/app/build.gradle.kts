@@ -15,8 +15,11 @@ android {
         applicationId = "uz.arabify"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
+        // Backend manzili (serverda: arabify.hihi.uz). Lokal sinov uchun gradle.properties: arabifyApiUrl=...
+        val apiUrl = (project.findProperty("arabifyApiUrl") as String?) ?: "https://arabify.hihi.uz"
+        buildConfigField("String", "API_BASE_URL", "\"$apiUrl\"")
     }
 
     buildTypes {
@@ -36,6 +39,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     testOptions {

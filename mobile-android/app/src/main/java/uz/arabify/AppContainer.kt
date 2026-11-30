@@ -1,6 +1,7 @@
 package uz.arabify
 
 import android.content.Context
+import uz.arabify.data.AuthRepository
 import uz.arabify.data.LocalCourseRepository
 import uz.arabify.data.LocalLessonRepository
 import uz.arabify.data.LocalLetterRepository
@@ -28,11 +29,16 @@ object AppContainer {
     val courseRepository: CourseRepository = LocalCourseRepository()
     val userRepository: UserRepository = LocalUserRepository()
 
+    /** Kirish va tokenlar. [init] chaqirilgandan keyin ishlaydi. */
+    lateinit var authRepository: AuthRepository
+        private set
+
     /** Ovoz chiqaruvchi. [init] chaqirilgandan keyin ishlaydi. */
     lateinit var soundPlayer: SoundPlayer
         private set
 
     fun init(context: Context) {
+        authRepository = AuthRepository(context.applicationContext)
         soundPlayer = SoundPlayer(context.applicationContext, userRepository)
     }
 }

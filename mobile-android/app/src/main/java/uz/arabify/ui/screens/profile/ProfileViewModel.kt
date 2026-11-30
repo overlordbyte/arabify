@@ -31,6 +31,7 @@ class ProfileViewModel(
     }
 
     fun onLogOut() {
+        AppContainer.authRepository.logOut()
         userRepository.logOut()
     }
 }
