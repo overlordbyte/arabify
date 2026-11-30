@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { pub, type Letter } from "../api";
+import { Volume2 } from "lucide-react";
+import { State, TopBar } from "../components";
 import { play, useLoad } from "../util";
-import { State } from "./ui";
 
 const ROUNDS = 10;
 
@@ -48,7 +49,8 @@ export default function Quiz() {
 
   return (
     <>
-      <h1>Eshiting va harfni toping</h1>
+      <TopBar title="Harf o'yini" />
+      <div className="page">
       <State loading={loading} error={error}>
         {done ? (
           <div className="result">
@@ -58,7 +60,7 @@ export default function Quiz() {
         ) : q ? (
           <>
             <p className="muted">Savol {i + 1} / {questions.length}</p>
-            <button className="btn btn-primary" onClick={() => play(q.answer.audioUrl, q.answer.arabicName)}>🔊 Eshitish</button>
+            <button className="btn btn-primary block" onClick={() => play(q.answer.audioUrl, q.answer.arabicName)}><Volume2 size={18} /> Eshitish</button>
             <div className="options">
               {q.options.map((o) => {
                 const state = picked === null ? "" : o.id === q.answer.id ? " right" : o.id === picked ? " wrong" : "";
@@ -74,6 +76,7 @@ export default function Quiz() {
           </>
         ) : null}
       </State>
+      </div>
     </>
   );
 }

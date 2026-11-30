@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { hasSession } from "./api";
+import { getSettings } from "./store";
 
 /** Brauzerning arabcha nutq sintezi: ovozli fayl bo'lmaganda ishlatiladi. */
 export function speak(text: string) {
-  if (!("speechSynthesis" in window)) return;
+  if (!getSettings().sound || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "ar-SA";
@@ -16,6 +17,7 @@ let current: HTMLAudioElement | null = null;
 /** Ovozli fayl bo'lsa uni, bo'lmasa arabcha nutq sintezini o'ynatadi. */
 export function play(audioUrl: string | null, fallbackText: string) {
   current?.pause();
+  if (!getSettings().sound) return;
   if (audioUrl) {
     current = new Audio(audioUrl);
     current.play().catch(() => speak(fallbackText));

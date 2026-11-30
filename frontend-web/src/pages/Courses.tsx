@@ -1,37 +1,45 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { pub, type CourseCard } from "../api";
-import { formatPrice, useLoad } from "../util";
-import { State } from "./ui";
+import { api, pub, type CourseCard, type PurchaseItem } from "../api";
+import { State, TopBar } from "../components";
+import { formatPrice, useLoad, useSession } from "../util";
 
 export default function Courses() {
-  const { data, error, loading } = useLoad(() => pub.get<CourseCard[]>("/api/catalog/courses"), []);
-  const [cat, setCat] = useState("");
-  const cats = Array.from(new Set(data?.map((c) => c.category) ?? []));
-  const list = data?.filter((c) => !cat || c.category === cat) ?? [];
+  const session = useSession();
+  const [tab, setTab] = useState<"all" | "mine">("all");
+  const courses = useLoad(() => pub.get<CourseCard[]>("/api/catalog/courses"), []);
+  const purchases = useLoad(() => (session ? api.get<PurchaseItem[]>("/api/app/purchases") : Promise.resolve([] as PurchaseItem[])), [session]);
+
+  const paid = new Set(purchases.data?.filter((p) => p.status === "PAID").map((p) => p.courseId));
+  const list = (courses.data ?? []).filter((c) => tab === "all" || c.free || paid.has(c.id));
 
   return (
     <>
-      <h1>Kurslar</h1>
-      <div className="chips">
-        <button className={"chip" + (cat === "" ? " on" : "")} onClick={() => setCat("")}>Hammasi</button>
-        {cats.map((c) => <button key={c} className={"chip" + (cat === c ? " on" : "")} onClick={() => setCat(c)}>{c}</button>)}
-      </div>
-      <State loading={loading} error={error}>
-        <div className="cards">
-          {list.map((c) => (
-            <Link key={c.id} to={"/courses/" + c.id} className="card">
-              <div className="cover" style={{ background: c.coverColor }}>
-                {c.coverUrl ? <img src={c.coverUrl} alt="" /> : <span className="ar">{c.coverGlyph}</span>}
-              </div>
-              <h3>{c.title}</h3>
-              <p className="muted">{c.subtitle}</p>
-              <p className="muted">{c.level} · {c.lessonCount} dars{c.materialCount ? " · " + c.materialCount + " material" : ""}</p>
-              <p className="price">{formatPrice(c.price, c.free)}</p>
-            </Link>
-          ))}
+      <TopBar title="Kurslar" back={false} />
+      <div className="page">
+        <div className="segment">
+          <button className={tab === "all" ? "on" : ""} onClick={() => setTab("all")}>Katalog</button>
+          <button className={tab === "mine" ? "on" : ""} onClick={() => setTab("mine")}>Mening kurslarim</button>
         </div>
-      </State>
+        <State loading={courses.loading} error={courses.error}>
+          {list.length === 0 && <p className="muted center pad">Bu yerda hali kurs yo'q.</p>}
+          <div className="cards">
+            {list.map((c) => (
+              <Link key={c.id} to={"/courses/" + c.id} className="card">
+                <div className="cover" style={{ background: c.coverColor }}>
+                  {c.coverUrl ? <img src={c.coverUrl} alt="" /> : <span className="ar">{c.coverGlyph}</span>}
+                </div>
+                <div className="card-body">
+                  <strong>{c.title}</strong>
+                  <span className="muted small">{c.subtitle}</span>
+                  <span className="muted small">{c.level} · {c.lessonCount} dars</span>
+                  <span className="price">{paid.has(c.id) ? "Sotib olingan" : formatPrice(c.price, c.free)}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </State>
+      </div>
     </>
   );
 }

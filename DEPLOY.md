@@ -94,12 +94,18 @@ docker logs arabify-backend 2>&1 | grep -E "Started|ERROR"
 Baza migratsiyalarini backendning o'zi (Flyway) ishga tushishda qo'llaydi — alohida qadam yo'q.
 Build paytida backend ~1 daqiqa 502 berishi mumkin. Orqaga qaytish: `git checkout <eski-commit>` + qayta build.
 
-## Veb ilova (arabify-web.hihi.uz)
+## Veb ilova — PWA (arabify-web.hihi.uz)
 
-`frontend-web/` — React + Vite (TypeScript), konteyner `arabify-web`. Bir xil manbadan ishlaydi (`/api` ni Caddy backendga beradi),
-shuning uchun CORS sozlash kerak emas. Sahifalar: alifbo + harf darsi (ovoz), lug'at, kurslar (video, material, xarid),
-«eshiting va toping» o'yini, Telegram orqali kirish, profil. Faqat `web` ni yangilash: `docker compose up -d --build web`.
-Harf ovozlari: `ARABIFY_ADMIN_PASSWORD=... python3 -I infra/upload_letter_audio.py --url https://arabify.hihi.uz`.
+`frontend-web/` — React + Vite (TypeScript), konteyner `arabify-web`. Telefondagi ilova kabi ishlaydi:
+- **O'rnatiladi:** `manifest.webmanifest` + ikonkalar (`public/icons`). Android/Chrome'da «O'rnatish» tugmasi (`beforeinstallprompt`),
+  iPhone'da Safari uchun yo'riqnoma («Bosh ekranga qo'shish»). O'rnatilgan ilova to'liq ekranda (standalone) ochiladi.
+- **Oflayn:** `public/sw.js` ilova qobig'i, hash'li fayllar, 3D model va katalogni keshlaydi. Shaxsiy API (`/api/app`, `/api/auth`) keshlanmaydi.
+  Keshni yangilash uchun `sw.js` dagi `VERSION` ni oshiring. Yangi versiya chiqsa, ilova «Yangilash» xabarini ko'rsatadi.
+- **Ekranlar:** Welcome, Yo'l (dars yo'li, progress), Alifbo + harf darsi, **3D talaffuz** (`public/head/`, Android'dagi bilan bir xil model),
+  Lug'at, Kurslar (video, material, xarid so'rovi), harf o'yini, Telegram orqali kirish, Profil (mavzu, ovoz, o'rnatish).
+- Progress (o'rganilgan harflar) va sozlamalar telefonning `localStorage` ida; kurslar/xaridlar serverda.
+- `/api` ni Caddy backendga beradi (bir xil manba, CORS kerak emas). Faqat `web` ni yangilash: `docker compose up -d --build web`.
+- Harf ovozlari: `ARABIFY_ADMIN_PASSWORD=... python3 -I infra/upload_letter_audio.py --url https://arabify.hihi.uz`.
 
 ## Telegram bot
 

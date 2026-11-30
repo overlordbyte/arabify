@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- 3D bosh modeli (prototipdagi bilan bir xil). Ota sahifa head.setPose(...), head.setView(...) ... chaqiradi. -->
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+  canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+</style>
+<script>window.ARABIFY_HEAD_URL = "/head/arabify_head.glb";</script>
+<script src="arabify-head-viewer.js"></script>
+</head>
+<body>
+<canvas id="head"></canvas>
+<script>
+  window.head = window.ArabifyHead.mount(document.getElementById("head"), {
+    view: "front",
+    onReady: function () { parent.postMessage("arabify-head-ready", location.origin); }
+  });
+</script>
+</body>
+</html>

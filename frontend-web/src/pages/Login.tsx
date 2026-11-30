@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { api, auth } from "../api";
+import { TopBar } from "../components";
 import { useSession } from "../util";
 
 /** Kirish: telefon -> Telegram bot -> 6 xonali kod. SMS yo'q. */
@@ -43,8 +44,10 @@ export default function Login() {
   }
 
   return (
-    <div className="narrow">
-      <h1>Kirish</h1>
+    <>
+    <TopBar title="Kirish" />
+    <div className="page">
+      <img src="/icons/icon-192.png" alt="" width={72} height={72} className="login-logo" />
       {step === "phone" ? (
         <form onSubmit={start} className="form">
           <p className="muted">Tasdiqlash kodi Telegram bot orqali keladi.</p>
@@ -57,7 +60,7 @@ export default function Login() {
             </div>
           </label>
           {error && <p className="error">{error}</p>}
-          <button className="btn btn-primary" disabled={busy}>{busy ? "Yuborilmoqda…" : "Telegram orqali kod olish"}</button>
+          <button className="btn btn-primary block" disabled={busy}>{busy ? "Yuborilmoqda…" : "Telegram orqali kod olish"}</button>
         </form>
       ) : (
         <form onSubmit={verify} className="form">
@@ -68,10 +71,11 @@ export default function Login() {
           <input className="input code" inputMode="numeric" autoFocus maxLength={6} value={code} placeholder="000000"
             onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))} />
           {error && <p className="error">{error}</p>}
-          <button className="btn btn-primary" disabled={busy || code.length !== 6}>{busy ? "Tekshirilmoqda…" : "Tasdiqlash"}</button>
-          <button type="button" className="btn btn-ghost" onClick={() => { setStep("phone"); setCode(""); setError(null); }}>← Orqaga</button>
+          <button className="btn btn-primary block" disabled={busy || code.length !== 6}>{busy ? "Tekshirilmoqda…" : "Tasdiqlash"}</button>
+          <button type="button" className="btn btn-ghost block" onClick={() => { setStep("phone"); setCode(""); setError(null); }}>← Orqaga</button>
         </form>
       )}
     </div>
+    </>
   );
 }

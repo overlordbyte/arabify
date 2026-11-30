@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { Check, Download, Lock, Play } from "lucide-react";
+import { State, TopBar } from "../components";
 import { api, pub, type CourseDetail, type FileLink, type LessonItem, type PurchaseItem } from "../api";
 import { formatDuration, formatPrice, useLoad, useSession } from "../util";
-import { State } from "./ui";
 
 export default function CoursePage() {
   const id = Number(useParams().id);
@@ -38,14 +39,15 @@ export default function CoursePage() {
   });
 
   return (
+    <>
+    <TopBar title={data?.course.title ?? "Kurs"} />
     <State loading={loading} error={error}>
       {data && (
-        <>
-          <p><Link to="/courses">← Kurslar</Link></p>
+        <div className="page">
           <div className="course-head" style={{ background: data.course.coverColor }}>
             <span className="ar huge">{data.course.coverGlyph}</span>
           </div>
-          <h1>{data.course.title}</h1>
+          <h2 className="first">{data.course.title}</h2>
           <p className="muted">{data.course.subtitle} · {data.course.level}</p>
           <p>{data.description}</p>
           {data.whatYouLearn.length > 0 && (
@@ -81,17 +83,17 @@ export default function CoursePage() {
             {data.lessons.map((l) => (
               <div key={l.id} className="lesson">
                 <div>
-                  <strong>{l.position}. {l.title}</strong> {l.completed && <span className="ok">✓</span>}
+                  <strong>{l.position}. {l.title}</strong> {l.completed && <Check size={16} className="ok inline" />}
                   <div className="muted">{l.moduleTitle}{l.durationSec ? " · " + formatDuration(l.durationSec) : ""}{l.freePreview ? " · bepul ko'rish" : ""}</div>
                   {l.description && <div className="muted">{l.description}</div>}
                 </div>
                 <div className="row">
-                  {l.locked ? <span title="Yopiq">🔒</span> : !l.hasVideo ? <span className="muted">video yo'q</span> : session ? (
+                  {l.locked ? <Lock size={18} className="muted" /> : !l.hasVideo ? <span className="muted">video yo'q</span> : session ? (
                     <>
-                      <button className="btn btn-ghost" onClick={() => openLesson(l)}>▶ Ko'rish</button>
-                      {!l.completed && <button className="btn btn-ghost" onClick={() => complete(l)}>Tugatdim</button>}
+                      <button className="btn btn-primary btn-sm" onClick={() => openLesson(l)}><Play size={14} /> Ko'rish</button>
+                      {!l.completed && <button className="btn btn-ghost btn-sm" onClick={() => complete(l)}><Check size={14} /> Tugatdim</button>}
                     </>
-                  ) : <Link to="/login" className="btn btn-ghost">Kirish</Link>}
+                  ) : <Link to="/login" className="btn btn-ghost btn-sm">Kirish</Link>}
                 </div>
               </div>
             ))}
@@ -104,14 +106,15 @@ export default function CoursePage() {
                 {data.materials.map((m) => (
                   <div key={m.id} className="lesson">
                     <div><strong>{m.title}</strong> <span className="muted">{m.fileType} · {(m.sizeBytes / 1024 / 1024).toFixed(1)} MB</span></div>
-                    {m.locked ? <span>🔒</span> : <button className="btn btn-ghost" onClick={() => download(m.id)}>Yuklab olish</button>}
+                    {m.locked ? <Lock size={18} className="muted" /> : <button className="btn btn-ghost btn-sm" onClick={() => download(m.id)}><Download size={14} /> Yuklab olish</button>}
                   </div>
                 ))}
               </div>
             </>
           )}
-        </>
+        </div>
       )}
     </State>
+    </>
   );
 }
