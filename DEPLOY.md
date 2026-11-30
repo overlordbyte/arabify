@@ -10,6 +10,10 @@ Internet ──> Caddy (80/443, TLS)  arabify.hihi.uz
                ├─ /api/*  ──> arabify-backend:8080   (Spring Boot: mobil ilova, admin API, Telegram webhook)
                └─ qolgani ──> arabify-admin:80       (React admin panel, nginx)
 
+Internet ──> Caddy  arabify-web.hihi.uz   (foydalanuvchilar uchun veb ilova)
+               ├─ /api/*  ──> arabify-backend:8080
+               └─ qolgani ──> arabify-web:80         (React SPA, frontend-web/, nginx)
+
 arabify-backend ──> postgres:5432   (umumiy konteyner, baza `arabify_app`, rol `arabify_app`)
                 └─> minio:9000      (umumiy konteyner, bucket `arabify`, alohida service account)
 ```
@@ -66,7 +70,8 @@ cd /volumes/server-stack/arabify
 docker compose up -d --build
 docker logs arabify-backend 2>&1 | grep -E "Started|ERROR"
 
-# 6. Caddy: sites/arabify.hihi.uz.conf ni yozing (shu repo: infra/caddy/arabify.hihi.uz.conf namuna) va
+# 6. Caddy: infra/caddy/*.conf (arabify.hihi.uz va arabify-web.hihi.uz) ni
+#    /volumes/configs/caddy/sites/ ga nusxalang va
 docker exec caddy caddy reload --config /etc/caddy/Caddyfile
 ```
 
@@ -88,6 +93,13 @@ docker logs arabify-backend 2>&1 | grep -E "Started|ERROR"
 
 Baza migratsiyalarini backendning o'zi (Flyway) ishga tushishda qo'llaydi — alohida qadam yo'q.
 Build paytida backend ~1 daqiqa 502 berishi mumkin. Orqaga qaytish: `git checkout <eski-commit>` + qayta build.
+
+## Veb ilova (arabify-web.hihi.uz)
+
+`frontend-web/` — React + Vite (TypeScript), konteyner `arabify-web`. Bir xil manbadan ishlaydi (`/api` ni Caddy backendga beradi),
+shuning uchun CORS sozlash kerak emas. Sahifalar: alifbo + harf darsi (ovoz), lug'at, kurslar (video, material, xarid),
+«eshiting va toping» o'yini, Telegram orqali kirish, profil. Faqat `web` ni yangilash: `docker compose up -d --build web`.
+Harf ovozlari: `ARABIFY_ADMIN_PASSWORD=... python3 -I infra/upload_letter_audio.py --url https://arabify.hihi.uz`.
 
 ## Telegram bot
 

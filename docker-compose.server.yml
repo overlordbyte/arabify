@@ -55,6 +55,17 @@ services:
           memory: 64m
     networks: [stack-net]
 
+  web:
+    build: ./frontend-web
+    image: arabify-web:latest
+    container_name: arabify-web
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 64m
+    networks: [stack-net]
+
 networks:
   stack-net:
     name: stack-net
