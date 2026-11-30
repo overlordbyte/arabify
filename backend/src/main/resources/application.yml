@@ -1,0 +1,73 @@
+# Barcha maxfiy qiymatlar muhit o'zgaruvchilaridan olinadi (.env.example ga qarang).
+server:
+  port: ${PORT:8080}
+  # Tomcat X-Forwarded-For ni faqat ichki tarmoqdagi proksidan (nginx, docker) qabul qiladi.
+  # Internetdan to'g'ridan-to'g'ri kelgan soxta sarlavha hisobga olinmaydi.
+  forward-headers-strategy: native
+
+spring:
+  application:
+    name: arabify-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/arabify}
+    username: ${DB_USER:arabify}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      enabled: false
+  jackson:
+    default-property-inclusion: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  api-docs:
+    enabled: ${API_DOCS_ENABLED:false}
+  swagger-ui:
+    enabled: ${API_DOCS_ENABLED:false}
+    path: /swagger-ui.html
+
+arabify:
+  # JWT imzolash kaliti, kamida 32 belgi. Kodlar va tokenlar hashi ham shu kalit bilan.
+  jwt-secret: ${JWT_SECRET}
+  access-token-minutes: 30
+  refresh-token-days: 60
+  admin-token-hours: 8
+  # Admin panel manzili (CORS uchun), vergul bilan bir nechta.
+  admin-origins: ${ADMIN_ORIGINS:http://localhost:5173}
+
+  # Birinchi ishga tushirishda yaratiladigan admin (agar adminlar jadvali bo'sh bo'lsa).
+  first-admin-username: ${FIRST_ADMIN_USERNAME:admin}
+  first-admin-password: ${FIRST_ADMIN_PASSWORD:}
+
+  telegram:
+    bot-token: ${TELEGRAM_BOT_TOKEN:}
+    bot-username: ${TELEGRAM_BOT_USERNAME:arabify_bot}
+    # Telegram har bir webhook so'rovida shu qiymatni X-Telegram-Bot-Api-Secret-Token sarlavhasida yuboradi.
+    webhook-secret: ${TELEGRAM_WEBHOOK_SECRET}
+    # Ochiq HTTPS manzil, masalan https://api.arabify.uz. Bo'sh bo'lsa webhook o'rnatilmaydi.
+    public-url: ${PUBLIC_URL:}
+    api-url: ${TELEGRAM_API_URL:https://api.telegram.org}
+
+  minio:
+    # Backend MinIO'ga shu manzil orqali ulanadi.
+    endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+    # Ilova va admin panel fayllarni shu manzildan yuklaydi (vaqtinchalik havolalarda).
+    public-endpoint: ${MINIO_PUBLIC_ENDPOINT:http://localhost:9000}
+    access-key: ${MINIO_ACCESS_KEY}
+    secret-key: ${MINIO_SECRET_KEY}
+    bucket: ${MINIO_BUCKET:arabify}

@@ -1,0 +1,26 @@
+# Testlar uchun sozlamalar. Testlar oldin ishga tushirilgan PostgreSQL'dan foydalanadi:
+#   docker compose up -d postgres   (yoki o'zingizning PostgreSQL)
+# Bu qiymatlar faqat test uchun, haqiqiy server uchun emas.
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/arabify_test}
+    username: ${TEST_DB_USER:arabify}
+    password: ${TEST_DB_PASSWORD:arabify_local_dev}
+  flyway:
+    clean-disabled: false
+
+arabify:
+  jwt-secret: test-only-secret-0123456789-abcdefghijklmnop
+  first-admin-username: admin
+  first-admin-password: test-admin-password
+  telegram:
+    bot-token: test-token
+    bot-username: arabify_test_bot
+    webhook-secret: test_webhook_secret_1234567890
+    public-url: ""
+  minio:
+    endpoint: http://localhost:9999
+    public-endpoint: http://files.test
+    access-key: test
+    secret-key: test-secret-key
+    bucket: arabify-test
